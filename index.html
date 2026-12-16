@@ -2,8 +2,8 @@
 <html lang="fr">
 <head>
 <!-- FONTE-PROGRESS
-version: 5.26
-terminé: v5.26 (Séances > Liste : filtres rangés par logique (Séance : Type ; Cardio : Mode, Activité) dans un panneau repliable avec bouton Filtres + compteur, Réinitialiser seulement quand utile ; lignes compactes sur téléphone (liste et accueil), bouton d'export des lignes retiré ; calendrier mobile en cases carrées et aérées ; éclairage des cases unifié : toute case avec séance est colorée (dégradé, ou parts égales si plusieurs couleurs) avec halo) ; avant : v5.25 (filtres cardio de la liste sans couleur sauf combinaison Type + Activité détectée ; séance sans exercice non enregistrée même avec un type choisi) ; avant : v5.24 (correctif mobile : le calendrier ne déborde plus à droite) ; avant : v5.23 (tags cardio = même pastille que les séances, avec petit point de la couleur de la combinaison ; éditeur cardio aux couleurs de la combinaison choisie : bordure, titre, boutons actifs, puce Cardio) ; avant : v5.22 (correctifs : Voir tout (en haut du widget, comme le cardio), tag cardio unique par combinaison + durée + sans tag « Validée » sur l'Accueil, tags cardio en couleur de combinaison, calendrier rectangulaire, bandeaux séance / séance cardio dans la fiche du jour, filtres de la liste à la ligne sur mobile, bascule des stats sur la ligne du titre (#stats-mode-bar en absolu, positionStatsModeBar), fondus des onglets par masque CSS) ; avant : v5.21 (cahier v5.20→v5.21, lots 1 à 7).
+version: 5.27
+terminé: v5.27 (cahier v5.23→v5.24, lots 1 à 6 : Séances > Liste ; ligne cardio mobile réduite à lieu · date · km · temps ; colonnes du tableau PC à largeur fixe (colgroup) donc identiques en Tout / Séances / Cardio ; filtres Mode + Activité fusionnés sur une ligne avec barre | et titre « Activité cardio » ; historique d'utilisation compact sur mobile ; cartes empilées mobiles moins hautes ; temps / kcal / FC moy. / FC max affichés en pastilles à icônes colorées (liste, résumés de séance et de séance cardio)) ; avant : v5.26 (Séances > Liste : filtres rangés par logique (Séance : Type ; Cardio : Mode, Activité) dans un panneau repliable avec bouton Filtres + compteur, Réinitialiser seulement quand utile ; lignes compactes sur téléphone (liste et accueil), bouton d'export des lignes retiré ; calendrier mobile en cases carrées et aérées ; éclairage des cases unifié : toute case avec séance est colorée (dégradé, ou parts égales si plusieurs couleurs) avec halo) ; avant : v5.25 (filtres cardio de la liste sans couleur sauf combinaison Type + Activité détectée ; séance sans exercice non enregistrée même avec un type choisi) ; avant : v5.24 (correctif mobile : le calendrier ne déborde plus à droite) ; avant : v5.23 (tags cardio = même pastille que les séances, avec petit point de la couleur de la combinaison ; éditeur cardio aux couleurs de la combinaison choisie : bordure, titre, boutons actifs, puce Cardio) ; avant : v5.22 (correctifs : Voir tout (en haut du widget, comme le cardio), tag cardio unique par combinaison + durée + sans tag « Validée » sur l'Accueil, tags cardio en couleur de combinaison, calendrier rectangulaire, bandeaux séance / séance cardio dans la fiche du jour, filtres de la liste à la ligne sur mobile, bascule des stats sur la ligne du titre (#stats-mode-bar en absolu, positionStatsModeBar), fondus des onglets par masque CSS) ; avant : v5.21 (cahier v5.20→v5.21, lots 1 à 7).
 prochaine: rien en attente.
 notes (ne garder que ce qui sert aux futures modifications) :
 - Titres : titre = nom de l'onglet, sous-titre court (statsHeadTexts pour les stats, mis à jour par showStatsTab). Vocabulaire : « séance » = musculation, « séance cardio » = cardio ; jamais « muscu » à l'écran.
@@ -11,7 +11,7 @@ notes (ne garder que ce qui sert aux futures modifications) :
 - Séances : vues 'sessions' (liste fusionnée, drawSessionsList/drawSessionsFilters) et 'calendar' ; les vues 'cardio'/'cardiocal' ne sont plus atteignables (conteneurs vides conservés). Création unique via openNewSession(date).
 - Cardio : une séance cardio = {id,date,time,kind,activity,durationMin,distanceKm,place,avgHR,maxHR,kcal,note} ; vitesse/allure jamais stockées (cardioSpeedKmh/cardioPaceMinKm) ; state.cardio + saveCardio/readCardioForUser/writeCardioForUser ; refreshCardioViews() après toute modification.
 - Cœur (FC séance par séance) : renderHRChartGeneric(cfg) partagé muscu (prefix 'hr') / cardio ('chr') ; ids {prefix}-trend-row/-legend/-wrap/-inner/-axis-col, {prefix}-extremes-legend. Filtre période cardio = état 'dash' ; state.cardioFilter = {kind, activity} seulement.
-- Liste des séances : barre .lf-bar (choix Tout/Séances/Cardio + bouton Filtres + compteur) et panneau repliable #list-pills (.lf-group = libellé + puces .fpill) ; état d'ouverture dans listPanelOpen (replié par défaut sur mobile). Lignes : table.tbl-cards.tbl-sl, --rc = couleur du liseré, td.sl-m = ligne de chiffres compacte sur mobile (≤ 860 px), data-unit = unité affichée seulement sur mobile.
+- Liste des séances : barre .lf-bar (choix Tout/Séances/Cardio + bouton Filtres + compteur) et panneau repliable #list-pills (.lf-group = libellé + puces .fpill) ; état d'ouverture dans listPanelOpen (replié par défaut sur mobile). Lignes : table.tbl-cards.tbl-sl, --rc = couleur du liseré, td.sl-m = ligne de chiffres compacte sur mobile (≤ 860 px), data-unit = unité affichée seulement sur mobile. Table de la liste = tbl-sl-list avec <colgroup> (largeurs fixes PC) ; ligne cardio : .sl-full (PC) / .sl-short (mobile : lieu ou Mode · Activité), td.sl-hide-m masque la colonne montre sur mobile ; pastilles de données montre : wdChip(kind, valeur) / .wd-row (icônes SVG colorées WD_ICONS) ; historique d'exercice : table.tbl-hist (compacte sur mobile).
 - Calendrier : chaque case avec séance porte --lit (fond), --sb-border, --sb-color, --glow ; mobile = cases carrées (aspect-ratio 1) avec points de couleur.
 - Fichier unique, sans build. Mobile = ≤ 600 px, bureau ≥ 861 px. Cibles tactiles ≥ 44 px, champs ≥ 16 px.
 - Couleurs : jamais en dur ; COLORS + USER_COLOR_POOL, variables CSS (--accent, --surface…). Ne pas renommer ids HTML, fonctions ni clés de stockage ; stockage via readStored/writeStored.
@@ -972,6 +972,51 @@ table.tbl-sl .sl-watch{font-size:11.5px;color:var(--muted);}
   table.tbl-cards.tbl-sl td.sl-m + td.sl-m::before{content:"·";display:inline;margin:0 8px 0 0;color:var(--muted-2);font-size:12px;font-weight:400;letter-spacing:0;text-transform:none;}
   table.tbl-cards.tbl-sl td[data-unit]::after{content:attr(data-unit);}
   table.tbl-cards.tbl-sl td.sl-empty{display:none;}
+}
+/* ===== v5.27 : liste des séances, historique compact, pastilles à icônes ===== */
+/* Pastilles de données montre / cardio : icône colorée + valeur */
+.wd-row{display:inline-flex;flex-wrap:wrap;align-items:center;gap:5px;}
+.wd{--wc:var(--muted);display:inline-flex;align-items:center;gap:5px;padding:3px 9px 3px 6px;border-radius:999px;background:rgba(128,128,128,0.14);background:color-mix(in srgb, var(--wc) 15%, transparent);color:var(--text);font-family:var(--font-mono);font-size:11.5px;line-height:1.2;white-space:nowrap;}
+.wd svg{width:14px;height:14px;flex-shrink:0;color:var(--wc);}
+.wd-time{--wc:#4DA3E0;} .wd-kcal{--wc:#F59E3B;} .wd-hr{--wc:#F2708A;} .wd-hrmax{--wc:#E5484D;}
+.wd-speed{--wc:#9B7FD1;} .wd-pace{--wc:#5BBF8A;} .wd-dist{--wc:#C9A24A;}
+.wd-bar{border-top:1px solid var(--border);padding:8px 0;}
+/* Filtres : famille Mode | Activité sur une seule ligne */
+.lf-sep{width:1px;height:22px;background:var(--border);align-self:center;margin:0 4px;flex-shrink:0;}
+@media(min-width:601px){ .lf-label{flex:0 0 140px;} }
+@media(max-width:600px){ .lf-chips .fpill{padding:6px 10px;font-size:12px;} }
+/* Ligne cardio : version complète (PC) / version courte (mobile) */
+.sl-short{display:none;}
+table.tbl-sl .sl-place{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;}
+/* PC : colonnes à largeur fixe, identiques quel que soit le filtre */
+@media(min-width:861px){
+  table.tbl-sl-list{table-layout:fixed;width:100%;}
+  table.tbl-sl-list td,table.tbl-sl-list th{overflow:hidden;text-overflow:ellipsis;vertical-align:middle;}
+  table.tbl-sl-list td[data-label="Type"]{white-space:nowrap;}
+}
+@media(max-width:860px){
+  table.tbl-sl .sl-full{display:none;}
+  table.tbl-sl .sl-short{display:flex;align-items:center;min-width:0;}
+  table.tbl-sl .sl-time{display:none;}
+  table.tbl-sl td.sl-hide-m{display:none !important;}
+  table.tbl-sl td.sl-watch{flex:1 1 auto;}
+  /* Historique d'exercice : une entrée = 2 lignes courtes */
+  table.tbl-cards.tbl-hist tr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:8px 12px;margin-bottom:6px;}
+  table.tbl-cards.tbl-hist tr::after{content:"";flex-basis:100%;height:0;order:4;}
+  table.tbl-cards.tbl-hist td,table.tbl-cards.tbl-hist td:not(:last-child),table.tbl-cards.tbl-hist td:first-child{display:block;padding:0 !important;border:none !important;font-size:12px;}
+  table.tbl-cards.tbl-hist td::before{display:none;}
+  table.tbl-cards.tbl-hist td[data-label="Date"]{order:1;flex:0 0 auto;color:var(--muted);}
+  table.tbl-cards.tbl-hist td[data-label="Séance"]{order:2;flex:1 1 0;min-width:0;}
+  table.tbl-cards.tbl-hist td[data-label="Volume"]{order:3;flex:0 0 auto;margin-left:auto;color:var(--muted);}
+  table.tbl-cards.tbl-hist td[data-label="Variante"]{order:5;flex:0 0 auto;max-width:45%;color:var(--muted);}
+  table.tbl-cards.tbl-hist td[data-label="Séries"]{order:6;flex:1 1 0;min-width:0;}
+  table.tbl-cards.tbl-hist .sets-meta{display:none;}
+  /* Autres cartes empilées : moins de hauteur verticale */
+  table.tbl-cards:not(.tbl-sl):not(.tbl-hist) tr{padding-top:9px;padding-bottom:9px;margin-bottom:8px;}
+  table.tbl-cards:not(.tbl-sl):not(.tbl-hist) td{padding-top:4px;padding-bottom:4px;}
+  table.tbl-cards:not(.tbl-sl):not(.tbl-hist) td:first-child{padding-top:0;}
+  table.tbl-cards:not(.tbl-sl):not(.tbl-hist) td:last-child{padding-bottom:0;}
+  table.tbl-cards:not(.tbl-sl):not(.tbl-hist) td::before{margin-bottom:1px;}
 }
 </style>
 </head>
@@ -4349,17 +4394,32 @@ function drawCalendarGrid(){
     document.head.appendChild(st);
   }
 }
+/* Pastilles à icônes colorées (temps, kcal, FC moyenne, FC max, vitesse, allure, distance) */
+const WD_ICONS = {
+  time:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  kcal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3.500 5 5.500 5 10a5 5 0 0 1-10 0c0-2 1-3.200 2-4.200 0 2 1 3 2 3 0-3-1-5.500 1-8.800z"/></svg>',
+  hr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.500s-7.500-4.600-9-9.600C2 7.500 4 4.500 7 4.500c2 0 3.500 1 5 3 1.500-2 3-3 5-3 3 0 5 3 4 6.400-1.500 5-9 9.600-9 9.600z"/></svg>',
+  hrmax:'<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.500s-7.500-4.600-9-9.600C2 7.500 4 4.500 7 4.500c2 0 3.500 1 5 3 1.500-2 3-3 5-3 3 0 5 3 4 6.400-1.500 5-9 9.600-9 9.600z"/></svg>',
+  speed:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/></svg>',
+  pace:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.500" r="7"/><path d="M12 13.500V9.500M9.500 3h5"/></svg>',
+  dist:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.500-6-10a6 6 0 1 1 12 0c0 4.500-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>'
+};
+const WD_TITLES = {time:'Durée', kcal:'Calories', hr:'FC moyenne', hrmax:'FC max', speed:'Vitesse moyenne', pace:'Allure', dist:'Distance'};
+function wdChip(kind, value){
+  return `<span class="wd wd-${kind}" title="${WD_TITLES[kind]}" aria-label="${WD_TITLES[kind]} : ${value}">${WD_ICONS[kind]}<span>${value}</span></span>`;
+}
 function cardioSummaryHtml(c){
-  const hr = (c.avgHR!=null ? `<span>❤ ${c.avgHR} bpm moy.</span>` : '') + (c.maxHR!=null ? `<span>❤ ${c.maxHR} bpm max</span>` : '');
+  const chips = [wdChip('time', cardioFormatDuration(c.durationMin)), wdChip('dist', c.distanceKm.toFixed(2).replace('.',',')+' km')];
+  if(cardioSpeedKmh(c)!==null){ chips.push(wdChip('speed', cardioFormatSpeed(c)), wdChip('pace', cardioFormatPace(c))); }
+  if(c.kcal!=null) chips.push(wdChip('kcal', c.kcal+' kcal'));
+  if(c.avgHR!=null) chips.push(wdChip('hr', c.avgHR+' bpm moy.'));
+  if(c.maxHR!=null) chips.push(wdChip('hrmax', c.maxHR+' bpm max'));
   return `
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap;">
       <div>${cardioBadge(c)}</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;"><button class="btn ghost" style="padding:4px 10px;font-size:11.5px;" onclick="editCardioFromSummary('${c.id}')">Modifier</button><button class="btn ghost" style="padding:4px 10px;font-size:11.5px;" onclick="downloadCardio('${c.id}')">JSON</button><button class="btn ghost" style="padding:4px 10px;font-size:11.5px;" onclick="copyCardioTxt('${c.id}')">TXT</button><button class="btn danger" style="padding:4px 10px;font-size:11.5px;" onclick="deleteCardioSession('${c.id}')">Supprimer</button></div>
     </div>
-    <div class="mono" style="display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);border-top:1px solid var(--border);padding:8px 0;">
-      <span>⏱ ${cardioFormatDuration(c.durationMin)}</span><span>📏 ${c.distanceKm.toFixed(2).replace('.',',')} km</span><span>${cardioFormatSpeed(c)}</span><span>${cardioFormatPace(c)}</span>
-      ${c.kcal!=null?`<span>🔥 ${c.kcal} kcal</span>`:''}${hr}
-    </div>
+    <div class="wd-bar"><div class="wd-row">${chips.join('')}</div></div>
     ${c.place?`<div style="font-size:13px;color:var(--muted);">Lieu : ${escapeHtml(c.place)}</div>`:''}
     ${c.note?`<div style="margin-top:6px;font-size:13px;color:var(--muted);">Note : ${escapeHtml(c.note)}</div>`:''}`;
 }
@@ -4429,12 +4489,12 @@ function sessionDetailHtml(s){
       <div>${sessionBadge(s.name)}</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;"><button class="btn ghost" style="padding:4px 10px;font-size:11.5px;" onclick="openSessionEditor('${s.id}')">Modifier</button><button class="btn ghost" style="padding:4px 10px;font-size:11.5px;" onclick="downloadSession('${s.id}','json')">JSON</button><button class="btn ghost" style="padding:4px 10px;font-size:11.5px;" onclick="copySessionTxt('${s.id}')">TXT</button><button class="btn danger" style="padding:4px 10px;font-size:11.5px;" onclick="deleteSession('${s.id}')">Supprimer</button></div>
     </div>
-    ${(s.duration!=null||s.kcal!=null||s.hrAvg!=null||s.hrMax!=null) ? `<div class="mono" style="display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);border-top:1px solid var(--border);padding:8px 0;">
-      ${s.duration!=null?`<span>⏱ ${formatDuration(s.duration)}</span>`:''}
-      ${s.kcal!=null?`<span>🔥 ${s.kcal} kcal</span>`:''}
-      ${s.hrAvg!=null?`<span>❤ ${s.hrAvg} bpm moy.</span>`:''}
-      ${s.hrMax!=null?`<span>❤ ${s.hrMax} bpm max</span>`:''}
-    </div>`:''}
+    ${(s.duration!=null||s.kcal!=null||s.hrAvg!=null||s.hrMax!=null) ? `<div class="wd-bar"><div class="wd-row">${[
+      s.duration!=null?wdChip('time', formatDuration(s.duration)):'',
+      s.kcal!=null?wdChip('kcal', s.kcal+' kcal'):'',
+      s.hrAvg!=null?wdChip('hr', s.hrAvg+' bpm moy.'):'',
+      s.hrMax!=null?wdChip('hrmax', s.hrMax+' bpm max'):''
+    ].join('')}</div></div>`:''}
     ${s.entries.map(e=>{
       const ex = state.exercises.find(x=>x.id===e.exerciseId);
       const muscles = ex ? ex.muscles.map(m=>`<span class="chip" style="background:${muscleInfo(m).color}">${muscleInfo(m).label}</span>`).join(' ') : '';
@@ -4903,8 +4963,9 @@ function listPillsHtml(){
        sont sélectionnés (une seule combinaison possible, ex. Tapis + Marche). */
     const comboCol = (d.kinds.length===1 && d.acts.length===1) ? CARDIO_COMBO_COLORS[d.kinds[0]+'_'+d.acts[0]] : null;
     const col = on=> (on && comboCol) ? comboCol : 'var(--text)';
-    groups.push(group('HEART', 'Séances cardio', 'Mode', Object.entries(CARDIO_KINDS).map(([k,l])=> pill('kinds', k, l, col(d.kinds.includes(k)), d.kinds.includes(k))).join('')));
-    groups.push(group('HEART', 'Séances cardio', 'Activité', Object.entries(CARDIO_ACTIVITIES).map(([k,l])=> pill('acts', k, l, col(d.acts.includes(k)), d.acts.includes(k))).join('')));
+    const modeChips = Object.entries(CARDIO_KINDS).map(([k,l])=> pill('kinds', k, l, col(d.kinds.includes(k)), d.kinds.includes(k))).join('');
+    const actChips = Object.entries(CARDIO_ACTIVITIES).map(([k,l])=> pill('acts', k, l, col(d.acts.includes(k)), d.acts.includes(k))).join('');
+    groups.push(group('HEART', 'Séances cardio', 'Activité cardio', modeChips + '<span class="lf-sep" aria-hidden="true"></span>' + actChips));
   }
   /* Réinitialiser n'existe dans le panneau que s'il y a quelque chose à réinitialiser (aucune place réservée sinon). */
   const foot = listFilterActive() ? `<div class="lf-foot"><button type="button" class="btn ghost" id="list-reset">Réinitialiser</button></div>` : '';
@@ -4947,19 +5008,22 @@ function drawSessionsList(){
   if(!items.length){ body.innerHTML = emptyState('CAL','Aucun résultat','Change ou réinitialise les filtres.'); return; }
   const rowS = s=>{
     const w = [];
-    if(s.duration!=null) w.push(formatDuration(s.duration));
-    if(s.kcal!=null) w.push(`${s.kcal} kcal`);
-    if(s.hrAvg!=null) w.push(`${s.hrAvg}♥`);
-    if(s.hrMax!=null) w.push(`${s.hrMax}♥max`);
-    return `<tr class="clickable" data-edit-session="${s.id}" style="--rc:${sessionTypeInfo(s.name).color};"><td class="mono" data-label="Date">${fmtDateShort(s.date)}</td><td data-label="Type">${domMark('s')}${sessionBadge(s.name)} ${s.validated?'':'<span class="status-pill open">En cours</span>'}</td><td class="mono sl-m" data-label="Contenu">${s.entries.length} exercice${s.entries.length>1?'s':''}${dot}${Math.round(sessionVolume(s)).toLocaleString('fr-FR')} kg</td><td class="mono sl-m sl-watch${w.length?'':' sl-empty'}" data-label="Données montre">${w.length?w.join(' · '):'—'}</td></tr>`;
+    if(s.duration!=null) w.push(wdChip('time', formatDuration(s.duration)));
+    if(s.kcal!=null) w.push(wdChip('kcal', s.kcal));
+    if(s.hrAvg!=null) w.push(wdChip('hr', s.hrAvg));
+    if(s.hrMax!=null) w.push(wdChip('hrmax', s.hrMax));
+    return `<tr class="clickable" data-edit-session="${s.id}" style="--rc:${sessionTypeInfo(s.name).color};"><td class="mono" data-label="Date">${fmtDateShort(s.date)}</td><td data-label="Type">${domMark('s')}${sessionBadge(s.name)} ${s.validated?'':'<span class="status-pill open">En cours</span>'}</td><td class="mono sl-m" data-label="Contenu">${s.entries.length} exercice${s.entries.length>1?'s':''}${dot}${Math.round(sessionVolume(s)).toLocaleString('fr-FR')} kg</td><td class="mono sl-m sl-watch${w.length?'':' sl-empty'}" data-label="Données montre">${w.length?'<div class="wd-row">'+w.join('')+'</div>':'—'}</td></tr>`;
   };
   const rowC = c=>{
-    const w = [cardioFormatSpeed(c), cardioFormatPace(c)];
-    if(c.avgHR!=null || c.maxHR!=null) w.push(`${c.avgHR!=null?c.avgHR+'♥':'—'}${c.maxHR!=null?' / '+c.maxHR+'♥max':''}`);
-    if(c.kcal!=null) w.push(`${c.kcal} kcal`);
-    return `<tr class="clickable" data-edit-cardio="${c.id}" style="--rc:${cardioComboColor(c)};"><td class="mono" data-label="Date">${fmtDateShort(c.date)}${c.time?` <span class="muted" style="font-size:11px;">${escapeHtml(c.time)}</span>`:''}</td><td data-label="Type">${domMark('c')}${cardioBadge(c)}${c.place?' <span class="muted">'+escapeHtml(c.place)+'</span>':''}</td><td class="mono sl-m" data-label="Contenu">${c.distanceKm.toFixed(2).replace('.',',')} km${dot}${cardioFormatDuration(c.durationMin)}</td><td class="mono sl-m sl-watch" data-label="Données montre">${w.join(' · ')}</td></tr>`;
+    const w = [];
+    if(cardioSpeedKmh(c)!==null) w.push(wdChip('speed', cardioFormatSpeed(c)), wdChip('pace', cardioFormatPace(c)));
+    if(c.kcal!=null) w.push(wdChip('kcal', c.kcal));
+    if(c.avgHR!=null) w.push(wdChip('hr', c.avgHR));
+    if(c.maxHR!=null) w.push(wdChip('hrmax', c.maxHR));
+    const label = `${CARDIO_KINDS[c.kind]} · ${CARDIO_ACTIVITIES[c.activity]}`;
+    return `<tr class="clickable" data-edit-cardio="${c.id}" style="--rc:${cardioComboColor(c)};"><td class="mono" data-label="Date">${fmtDateShort(c.date)}${c.time?` <span class="muted sl-time" style="font-size:11px;">${escapeHtml(c.time)}</span>`:''}</td><td data-label="Type"><span class="sl-full">${domMark('c')}${cardioBadge(c)}${c.place?' <span class="muted">'+escapeHtml(c.place)+'</span>':''}</span><span class="sl-short">${domMark('c')}<span class="sl-place">${escapeHtml(c.place || label)}</span></span></td><td class="mono sl-m" data-label="Contenu">${c.distanceKm.toFixed(2).replace('.',',')} km${dot}${cardioFormatDuration(c.durationMin)}</td><td class="mono sl-m sl-watch sl-hide-m${w.length?'':' sl-empty'}" data-label="Données montre">${w.length?'<div class="wd-row">'+w.join('')+'</div>':'—'}</td></tr>`;
   };
-  body.innerHTML = `<table class="tbl-cards tbl-sl"><thead><tr><th>Date</th><th>Type</th><th>Contenu</th><th>Données montre</th></tr></thead><tbody>${items.map(i=> i.d==='s' ? rowS(i.s) : rowC(i.c)).join('')}</tbody></table>`;
+  body.innerHTML = `<table class="tbl-cards tbl-sl tbl-sl-list"><colgroup><col style="width:14%"><col style="width:28%"><col style="width:22%"><col style="width:36%"></colgroup><thead><tr><th>Date</th><th>Type</th><th>Contenu</th><th>Données montre</th></tr></thead><tbody>${items.map(i=> i.d==='s' ? rowS(i.s) : rowC(i.c)).join('')}</tbody></table>`;
   body.querySelectorAll('[data-edit-session]').forEach(row=>row.addEventListener('click', ()=> openSessionEditor(row.dataset.editSession)));
   body.querySelectorAll('[data-edit-cardio]').forEach(row=>row.addEventListener('click', ()=> openCardioModal(row.dataset.editCardio)));
 }
@@ -5721,7 +5785,7 @@ function openExerciseHistoryModal(exId, opts){
 /* Tableau Date / Séance / Variante / Séries / Volume d'un historique d'exercice (modale d'historique et
    comparateur). readOnly : lignes non cliquables. */
 function exerciseHistoryTableHtml(rows, readOnly){
-  return `<table class="tbl-cards"><thead><tr>
+  return `<table class="tbl-cards tbl-hist"><thead><tr>
     <th>Date</th>
     <th>Séance</th>
     <th>Variante</th>
