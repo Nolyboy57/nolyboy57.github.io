@@ -22,6 +22,9 @@ notes (ne garder que ce qui sert aux futures modifications) :
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FONTE — Suivi de musculation</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20512%20512%27%3E%3Crect%20width%3D%27512%27%20height%3D%27512%27%20rx%3D%2796%27%20fill%3D%27%2317181b%27/%3E%3Cpath%20d%3D%27M190%20232V165Q190%20116%20256%20116Q322%20116%20322%20165V232%27%20fill%3D%27none%27%20stroke%3D%27%23d9dbe0%27%20stroke-width%3D%2740%27/%3E%3Cpath%20d%3D%27M256%20196C332%20196%20380%20250%20380%20316C380%20354%20364%20384%20340%20404H172C148%20384%20132%20354%20132%20316C132%20250%20180%20196%20256%20196Z%27%20fill%3D%27%23d9dbe0%27/%3E%3Cpath%20d%3D%27M220%20252H306V284H256V302H296V332H256V372H220Z%27%20fill%3D%27%2317181b%27/%3E%3C/svg%3E">
+<link rel="alternate icon" type="image/png" sizes="192x192" href="fonte-icon3-192.png">
+<link rel="apple-touch-icon" href="fonte-icon3-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
@@ -93,15 +96,12 @@ h1,h2,h3{font-family:var(--font-display);letter-spacing:0.02em;font-weight:400;m
   position:sticky;top:0;height:100vh;height:100dvh;align-self:flex-start;
 }
 .brand{display:flex;align-items:center;gap:10px;padding:4px 8px 22px 8px;}
-.brand-mark{
-  width:34px;height:34px;border-radius:8px;
-  background:linear-gradient(155deg, var(--accent), var(--accent-dim));
-  display:flex;align-items:center;justify-content:center;
-  box-shadow:0 4px 14px rgba(var(--accent-rgb),0.25);
-  flex-shrink:0;
-}
-.brand-mark svg{width:19px;height:19px;stroke:#101113;}
-.brand-text{font-family:var(--font-display);font-size:26px;line-height:1;letter-spacing:0.06em;}
+.brand-mark{width:38px;height:46px;flex-shrink:0;}
+.brand-mark svg{display:block;width:100%;height:100%;}
+.brand-mark path:nth-child(1){stroke:var(--text);}
+.brand-mark path:nth-child(2){fill:var(--text);}
+.brand-mark path:nth-child(3){fill:var(--surface);}
+.brand-text{font-family:var(--font-display);font-size:48px;line-height:0.75;position:relative;top:9px;letter-spacing:0.06em;}
 .brand-sub{font-family:var(--font-body);font-size:10px;color:var(--muted-2);letter-spacing:0.08em;text-transform:uppercase;margin-top:2px;}
 
 .nav{display:flex;flex-direction:column;gap:3px;flex:1;min-height:0;overflow-y:auto;}  /* écran bas : le menu défile, le pied reste visible */
@@ -478,9 +478,8 @@ th[data-sort]:hover{color:var(--text);}
     background:var(--surface);border-bottom:1px solid var(--border);
     padding:12px 16px;
   }
-  .mobile-topbar .brand-text{font-size:20px;}
-  .mobile-topbar .brand-mark{width:28px;height:28px;}
-  .mobile-topbar .brand-mark svg{width:16px;height:16px;}
+  .mobile-topbar .brand-text{font-size:42px;top:7px;}
+  .mobile-topbar .brand-mark{width:33px;height:40px;}
   /* quick user switcher living directly in the mobile topbar (top-right) */
   .mobile-topbar-spacer{flex:1;}
   .mobile-user-wrap{position:relative;flex-shrink:0;}
@@ -1120,7 +1119,7 @@ table.tbl-sl-list tbody tr{--on:#0c0c0d;} /* accueil comme liste : texte et icô
 
 <div class="app">
   <div class="mobile-topbar">
-    <div class="brand-mark"><svg viewBox="0 0 24 24"><path d="M4 12h16M4 8v8M20 8v8M2 10v4M22 10v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></div>
+    <div class="brand-mark"><svg viewBox="126 94 260 312" aria-hidden="true"><path d="M190 232V165Q190 116 256 116Q322 116 322 165V232" fill="none" stroke="#d9dbe0" stroke-width="40"/><path d="M256 196C332 196 380 250 380 316C380 354 364 384 340 404H172C148 384 132 354 132 316C132 250 180 196 256 196Z" fill="#d9dbe0"/><path d="M220 252H306V284H256V302H296V332H256V372H220Z" fill="#17181b"/></svg></div>
     <div class="brand-text">FONTE</div>
     <div class="mobile-topbar-spacer"></div>
     <div class="mobile-user-wrap">
@@ -1130,10 +1129,9 @@ table.tbl-sl-list tbody tr{--on:#0c0c0d;} /* accueil comme liste : texte et icô
   </div>
   <div class="sidebar" id="sidebar">
     <div class="brand">
-      <div class="brand-mark"><svg viewBox="0 0 24 24"><path d="M4 12h16M4 8v8M20 8v8M2 10v4M22 10v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></div>
+      <div class="brand-mark"><svg viewBox="126 94 260 312" aria-hidden="true"><path d="M190 232V165Q190 116 256 116Q322 116 322 165V232" fill="none" stroke="#d9dbe0" stroke-width="40"/><path d="M256 196C332 196 380 250 380 316C380 354 364 384 340 404H172C148 384 132 354 132 316C132 250 180 196 256 196Z" fill="#d9dbe0"/><path d="M220 252H306V284H256V302H296V332H256V372H220Z" fill="#17181b"/></svg></div>
       <div>
         <div class="brand-text">FONTE</div>
-        <div class="brand-sub">Suivi d'entraînement</div>
       </div>
     </div>
     <div class="user-switcher" id="user-switcher"></div>
