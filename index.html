@@ -1051,6 +1051,14 @@ table.tbl-sl .sl-watch{font-size:11.5px;color:var(--muted);}
   .wd-slots .wd{padding:3px 5px;gap:4px;}
 }
 
+.modal table.fi-sets td:first-child{color:var(--muted-2);}
+
+/* v5.26 PC : icône sur carré de couleur pleine, nom du type sans fond */
+@media(min-width:861px){
+  table.tbl-sl-list .sl-type{background:none;color:var(--text);padding:0;gap:10px;font-size:14px;}
+  table.tbl-sl-list .sl-type svg{box-sizing:border-box;width:30px;height:30px;padding:7px;border-radius:8px;background:var(--rc);color:var(--on);}
+}
+
 /* Fiche d'infos */
 .modal.fiche-modal{max-width:640px;padding:0;border-top-width:1px;overflow-x:hidden;}
 .fi + .fi{border-top:8px solid var(--bg);}
@@ -3118,8 +3126,8 @@ function cardioHomeHtml(item, range){
       ${item('Temps', cardioFormatDuration(Math.round(min)), 'sur cette période')}
     </div>
     <div class="section-title" style="margin-top:6px;">Séances cardio récentes</div>
-    <table class="tbl-cards tbl-sl"><thead><tr><th>Date</th><th>Type</th><th>Distance</th><th>Durée</th></tr></thead><tbody>
-    ${recent.map(c=>`<tr class="clickable" data-home-cardio-row="${c.id}" style="--rc:${cardioComboColor(c)};"><td class="mono" data-label="Date">${fmtDateShort(c.date)}</td><td data-label="Type">${cardioBadge(c)}</td><td class="mono sl-m" data-label="Distance">${c.distanceKm.toFixed(2).replace('.',',')} km</td><td class="mono sl-m" data-label="Durée">${cardioFormatDuration(c.durationMin)}</td></tr>`).join('')}
+    <table class="tbl-cards tbl-sl tbl-sl-list"><thead><tr><th>Date</th><th>Type</th><th>Distance</th><th>Durée</th></tr></thead><tbody>
+    ${recent.map(c=>`<tr class="clickable" data-home-cardio-row="${c.id}" style="--rc:${cardioComboColor(c)};"><td class="mono" data-label="Date">${fmtDateShort(c.date)}</td>${typeTd('HEART', `${CARDIO_KINDS[c.kind]} · ${CARDIO_ACTIVITIES[c.activity]}`, fmtDateShort(c.date))}<td class="mono sl-m" data-label="Distance">${c.distanceKm.toFixed(2).replace('.',',')} km</td><td class="mono sl-m" data-label="Durée">${cardioFormatDuration(c.durationMin)}</td></tr>`).join('')}
     </tbody></table>
   </div>`;
 }
@@ -3163,12 +3171,12 @@ function renderHomeView(keepPeriodOpen){
     </div>
     <div class="section-title" style="margin-top:6px;">Séances récentes</div>
       ${recent.length===0 ? emptyState('CAL','Aucune séance pour l\'instant','Utilise « Nouvelle séance » pour saisir ta première séance (importer : menu Données).') : `
-      <table class="tbl-cards tbl-sl"><thead><tr><th>Date</th><th>Séance</th><th>Exercices</th><th>Durée</th><th>Volume</th></tr></thead>
+      <table class="tbl-cards tbl-sl tbl-sl-list"><thead><tr><th>Date</th><th>Séance</th><th>Exercices</th><th>Durée</th><th>Volume</th></tr></thead>
       <tbody>
       ${recent.map(s=>`
         <tr class="clickable" data-session="${s.id}" style="--rc:${sessionTypeInfo(s.name).color};">
           <td class="mono" data-label="Date">${fmtDateShort(s.date)}</td>
-          <td data-label="Séance">${sessionBadge(s.name)}</td>
+          ${typeTd('DUMBBELL', sessionTypeInfo(s.name).label, fmtDateShort(s.date), s.validated?'':'<span class="status-pill open">En cours</span>')}
           <td class="sl-m" data-label="Exercices" data-unit=" exercice${s.entries.length>1?'s':''}">${s.entries.length}</td>
           <td class="mono sl-m${s.duration!=null?'':' sl-empty'}" data-label="Durée">${s.duration!=null?cardioFormatDuration(s.duration):'—'}</td>
           <td class="mono sl-m" data-label="Volume">${Math.round(sessionVolume(s)).toLocaleString('fr-FR')} kg</td>
@@ -4598,7 +4606,7 @@ function sessionDetailHtml(s, inDay){
       <div class="fi-exo-name">${escapeHtml(e.exerciseName)}</div>
       ${meta?`<div class="fi-exo-meta">${meta}</div>`:''}
       ${muscles.length?`<div class="fi-muscles">${muscles.map(m=>fiMuscleHtml(m)).join('')}</div>`:''}
-      <table class="fi-sets mono"><thead><tr><th>Série</th><th>Reps</th><th>Charge</th></tr></thead><tbody>${e.sets.map((st,j)=>`<tr><td>${j+1}</td><td>${st.reps}</td><td>${st.weight} kg</td></tr>`).join('')}</tbody></table>
+      <table class="fi-sets mono"><thead><tr><th>Série</th><th>Reps</th><th>Charge</th></tr></thead><tbody>${e.sets.map((st,j)=>`<tr><td>#${j+1}</td><td>${st.reps}</td><td>${st.weight} kg</td></tr>`).join('')}</tbody></table>
       <div class="fi-vol">Volume : <span class="mono">${fmtKg(vol)} kg</span></div>
     </div></div>`;
   }).join('');
@@ -5103,6 +5111,7 @@ function drawSessionsFilters(){
     renderSessionsView();
   });
 }
+function typeTd(icon, label, date, extra){ return `<td data-label="Type"><div class="sl-head"><span class="sl-type">${iconSvg(icon)}<span class="sl-type-name">${escapeHtml(label)}</span></span>${extra||''}<span class="sl-bdate mono">${date}</span></div></td>`; }
 function drawSessionsList(){
   const body = document.getElementById('list-body'); if(!body) return;
   const items = [];
@@ -5120,7 +5129,6 @@ function drawSessionsList(){
   /* Quatre cases fixes (durée, kcal, FC moy., FC max) : une donnée absente laisse sa case vide. */
   const slots = vals=> vals.every(v=>v==null) ? null : `<div class="wd-slots">${['time','kcal','hr','hrmax'].map((k,i)=> vals[i]==null ? '<span></span>' : wdChip(k, vals[i])).join('')}</div>`;
   const watchTd = w=>`<td class="mono sl-m sl-watch${w?'':' sl-empty'}" data-label="Données montre">${w||'—'}</td>`;
-  const typeTd = (icon, label, date, extra)=>`<td data-label="Type"><div class="sl-head"><span class="sl-type">${iconSvg(icon)}<span class="sl-type-name">${escapeHtml(label)}</span></span>${extra||''}<span class="sl-bdate mono">${date}</span></div></td>`;
   const rowS = s=>{
     const info = sessionTypeInfo(s.name);
     const w = slots([s.duration!=null?formatDuration(s.duration):null, s.kcal, s.hrAvg, s.hrMax]);
@@ -5199,8 +5207,8 @@ async function createSession(dateISO, name){
 function formatDuration(min){
   if(min==null) return '';
   const h = Math.floor(min/60), m = Math.round(min%60);
-  if(h<=0) return `${m} min`;
-  return m>0 ? `${h}h${String(m).padStart(2,'0')}` : `${h}h`;
+  if(h<=0) return `${m}min`;
+  return `${h}h${String(m).padStart(2,'0')}`;
 }
 function makeEntry(exId, coopSession){
   const ex = state.exercises.find(e=>e.id===exId) || state.exercises[0];
