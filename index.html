@@ -74,7 +74,7 @@ body{
     radial-gradient(ellipse 700px 500px at 100% 10%, rgba(91,132,166,0.06), transparent 60%),
     var(--bg);
   background-repeat:no-repeat;
-  background-attachment:fixed;
+  background-attachment:scroll;
   color:var(--text);
   font-family:var(--font-body);
   min-height:100vh;
@@ -992,6 +992,10 @@ table.tbl-sl .sl-watch{font-size:11.5px;color:var(--muted);}
 @media(min-width:861px){
   table.tbl-sl-list{table-layout:fixed;width:100%;}
   table.tbl-sl-list td,table.tbl-sl-list th{overflow:hidden;text-overflow:ellipsis;vertical-align:middle;}
+  /* Accueil, cardio récentes : colonne Type plus large */
+  .home-block-cardio table.tbl-sl-list th{width:18%;}
+  .home-block-cardio table.tbl-sl-list th:nth-child(2){width:46%;}
+  .home-block-cardio table.tbl-sl-list .sl-type{white-space:nowrap;}
 }
 @media(max-width:860px){
   table.tbl-sl .sl-time{display:none;}
