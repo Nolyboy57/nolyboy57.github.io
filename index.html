@@ -21,6 +21,9 @@ notes (ne garder que ce qui sert aux futures modifications) :
 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#101113">
+<link rel="manifest" href="manifest.json">
 <title>FONTE — Suivi de musculation</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20512%20512%27%3E%3Crect%20width%3D%27512%27%20height%3D%27512%27%20rx%3D%2796%27%20fill%3D%27%2317181b%27/%3E%3Cpath%20d%3D%27M190%20232V165Q190%20116%20256%20116Q322%20116%20322%20165V232%27%20fill%3D%27none%27%20stroke%3D%27%23d9dbe0%27%20stroke-width%3D%2740%27/%3E%3Cpath%20d%3D%27M256%20196C332%20196%20380%20250%20380%20316C380%20354%20364%20384%20340%20404H172C148%20384%20132%20354%20132%20316C132%20250%20180%20196%20256%20196Z%27%20fill%3D%27%23d9dbe0%27/%3E%3Cpath%20d%3D%27M220%20252H306V284H256V302H296V332H256V372H220Z%27%20fill%3D%27%2317181b%27/%3E%3C/svg%3E">
 <link rel="alternate icon" type="image/png" sizes="192x192" href="fonte-icon3-192.png">
@@ -62,7 +65,7 @@ notes (ne garder que ce qui sert aux futures modifications) :
 html,body{margin:0;padding:0;}
 /* html seul porte overflow-x:hidden ; body en 'clip' : deux 'hidden' imbriqués faisaient de body un conteneur de défilement
    et cassaient le position:sticky du bandeau de gauche (il défilait avec la page et se retrouvait coupé). */
-html{overflow-x:hidden;}
+html{overflow-x:hidden;background-color:#101113;color-scheme:dark;}
 body{overflow-x:clip;}
 body{
   max-width:100vw;
