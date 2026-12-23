@@ -2,8 +2,8 @@
 <html lang="fr">
 <head>
 <!-- FONTE-PROGRESS
-version: 5.35
-terminé: v5.35 (boutons de mesure et de durée sur toute la largeur) ; v5.34 (filtre de durée non figé dans le suivi corporel, échelle de courbe élargie : amplitude minimale de 20) ; v5.33 (page Profils en mini fiches, édition par popup openProfileEdit) ; v5.32 (mini récap 2x2 dans le popup profils, saisie sexe/naissance/taille page Profils, historique en colonnes) ; v5.31 (fiche récap taille/naissance/sexe sur le profil et sauvegardée, menu profils en 3 groupes, saisie sur page distincte, widget Accueil retiré) ; v5.30 (suivi corporel : composition dépliée, sans note, couleurs et icônes, unités sur la courbe, filtre période comme l'Accueil) ; v5.29 (suivi corporel par profil : clé body, openBodyModal, menu profils, page Profils, Accueil #home-body, sauvegardes) ; v5.25 (cahier v5.24→v5.25 : liste avec type en pastille pleine (PC) ou bandeau (mobile), pastilles montre à 4 cases fixes, clic sur une séance validée = fiche d'infos (en cours = éditeur), fiche refaite (.fi-*), format de durée unique formatDuration, « + » en SVG) ; avant, toutes comprises dans la 5.24 (anciennement numérotées 5.25 à 5.27 par erreur) : 5.24 (cahier v5.23→v5.24, lots 1 à 6 : Séances > Liste ; ligne cardio mobile réduite à lieu · date · km · temps ; colonnes du tableau PC à largeur fixe (colgroup) donc identiques en Tout / Séances / Cardio ; filtres Mode + Activité fusionnés sur une ligne avec barre | et titre « Activité cardio » ; historique d'utilisation compact sur mobile ; cartes empilées mobiles moins hautes ; temps / kcal / FC moy. / FC max affichés en pastilles à icônes colorées (liste, résumés de séance et de séance cardio)) ; avant : 5.24 (Séances > Liste : filtres rangés par logique (Séance : Type ; Cardio : Mode, Activité) dans un panneau repliable avec bouton Filtres + compteur, Réinitialiser seulement quand utile ; lignes compactes sur téléphone (liste et accueil), bouton d'export des lignes retiré ; calendrier mobile en cases carrées et aérées ; éclairage des cases unifié : toute case avec séance est colorée (dégradé, ou parts égales si plusieurs couleurs) avec halo) ; avant : 5.24 (filtres cardio de la liste sans couleur sauf combinaison Type + Activité détectée ; séance sans exercice non enregistrée même avec un type choisi) ; avant : v5.24 (correctif mobile : le calendrier ne déborde plus à droite) ; avant : v5.23 (tags cardio = même pastille que les séances, avec petit point de la couleur de la combinaison ; éditeur cardio aux couleurs de la combinaison choisie : bordure, titre, boutons actifs, puce Cardio) ; avant : v5.22 (correctifs : Voir tout (en haut du widget, comme le cardio), tag cardio unique par combinaison + durée + sans tag « Validée » sur l'Accueil, tags cardio en couleur de combinaison, calendrier rectangulaire, bandeaux séance / séance cardio dans la fiche du jour, filtres de la liste à la ligne sur mobile, bascule des stats sur la ligne du titre (#stats-mode-bar en absolu, positionStatsModeBar), fondus des onglets par masque CSS) ; avant : v5.21 (cahier v5.20→v5.21, lots 1 à 7).
+version: 5.37
+terminé: v5.37 (accueil mobile : Série en cours pour les séances et le cardio) ; v5.36 (accueil : widgets Séances / Volume / Temps ; Durée en dernière colonne des séances récentes) ; v5.35 (boutons de mesure et de durée sur toute la largeur) ; v5.34 (filtre de durée non figé dans le suivi corporel, échelle de courbe élargie : amplitude minimale de 20) ; v5.33 (page Profils en mini fiches, édition par popup openProfileEdit) ; v5.32 (mini récap 2x2 dans le popup profils, saisie sexe/naissance/taille page Profils, historique en colonnes) ; v5.31 (fiche récap taille/naissance/sexe sur le profil et sauvegardée, menu profils en 3 groupes, saisie sur page distincte, widget Accueil retiré) ; v5.30 (suivi corporel : composition dépliée, sans note, couleurs et icônes, unités sur la courbe, filtre période comme l'Accueil) ; v5.29 (suivi corporel par profil : clé body, openBodyModal, menu profils, page Profils, Accueil #home-body, sauvegardes) ; v5.25 (cahier v5.24→v5.25 : liste avec type en pastille pleine (PC) ou bandeau (mobile), pastilles montre à 4 cases fixes, clic sur une séance validée = fiche d'infos (en cours = éditeur), fiche refaite (.fi-*), format de durée unique formatDuration, « + » en SVG) ; avant, toutes comprises dans la 5.24 (anciennement numérotées 5.25 à 5.27 par erreur) : 5.24 (cahier v5.23→v5.24, lots 1 à 6 : Séances > Liste ; ligne cardio mobile réduite à lieu · date · km · temps ; colonnes du tableau PC à largeur fixe (colgroup) donc identiques en Tout / Séances / Cardio ; filtres Mode + Activité fusionnés sur une ligne avec barre | et titre « Activité cardio » ; historique d'utilisation compact sur mobile ; cartes empilées mobiles moins hautes ; temps / kcal / FC moy. / FC max affichés en pastilles à icônes colorées (liste, résumés de séance et de séance cardio)) ; avant : 5.24 (Séances > Liste : filtres rangés par logique (Séance : Type ; Cardio : Mode, Activité) dans un panneau repliable avec bouton Filtres + compteur, Réinitialiser seulement quand utile ; lignes compactes sur téléphone (liste et accueil), bouton d'export des lignes retiré ; calendrier mobile en cases carrées et aérées ; éclairage des cases unifié : toute case avec séance est colorée (dégradé, ou parts égales si plusieurs couleurs) avec halo) ; avant : 5.24 (filtres cardio de la liste sans couleur sauf combinaison Type + Activité détectée ; séance sans exercice non enregistrée même avec un type choisi) ; avant : v5.24 (correctif mobile : le calendrier ne déborde plus à droite) ; avant : v5.23 (tags cardio = même pastille que les séances, avec petit point de la couleur de la combinaison ; éditeur cardio aux couleurs de la combinaison choisie : bordure, titre, boutons actifs, puce Cardio) ; avant : v5.22 (correctifs : Voir tout (en haut du widget, comme le cardio), tag cardio unique par combinaison + durée + sans tag « Validée » sur l'Accueil, tags cardio en couleur de combinaison, calendrier rectangulaire, bandeaux séance / séance cardio dans la fiche du jour, filtres de la liste à la ligne sur mobile, bascule des stats sur la ligne du titre (#stats-mode-bar en absolu, positionStatsModeBar), fondus des onglets par masque CSS) ; avant : v5.21 (cahier v5.20→v5.21, lots 1 à 7).
 prochaine: rien en attente.
 notes (ne garder que ce qui sert aux futures modifications) :
 - Titres : titre = nom de l'onglet, sous-titre court (statsHeadTexts pour les stats, mis à jour par showStatsTab). Vocabulaire : « séance » = musculation, « séance cardio » = cardio ; jamais « muscu » à l'écran.
@@ -289,6 +289,9 @@ button.btn.home-resume-sum{min-height:44px;flex-shrink:0;}
   transition:border-color .15s;
 }
 .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px;}
+/* Accueil : série en cours affichée sur mobile seulement (4 widgets en 2×2, 3 sur PC) */
+.home-streak{display:none;}
+@media(max-width:600px){ .stat-grid.home-stats{grid-template-columns:repeat(2,minmax(0,1fr)) !important;} .home-streak{display:grid;} }
 .stat-group{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;box-shadow:0 1px 3px rgba(0,0,0,0.18);}
 .stat-group.accent{border-color:rgba(var(--accent-rgb),0.35);}
 .stat-group-label{font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted-2);font-weight:600;margin-bottom:10px;}
@@ -3260,8 +3263,8 @@ function bindFilterChips(root){
 document.addEventListener('click', ()=> closeFilterPanels(null));
 document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeFilterPanels(null); });
 /* Série en cours : jours consécutifs (finissant aujourd'hui ou hier) avec au moins une séance. */
-function currentStreakDays(){
-  const dateSet = new Set(state.sessions.map(s=>s.date));
+function currentStreakDays(list = state.sessions){
+  const dateSet = new Set(list.map(s=>s.date));
   let streak = 0;
   let cursor = new Date();
   if(!dateSet.has(todayISO())){ cursor.setDate(cursor.getDate()-1); }
@@ -3281,10 +3284,11 @@ function cardioHomeHtml(item, range){
   const recent = state.cardio.slice().sort((a,b)=> b.date.localeCompare(a.date) || (b.time||'').localeCompare(a.time||'') || b.id.localeCompare(a.id)).slice(0,5);
   return `<div class="card home-block home-block-cardio">
     ${head}
-    <div class="stat-grid" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:12px 0;">
+    <div class="stat-grid home-stats" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:12px 0;">
       ${item('Séances cardio', inR.length, 'sur cette période')}
       ${item('Distance', cardioFmtNum(km,1)+'<span style="font-size:13px;color:var(--muted);"> km</span>', 'sur cette période')}
       ${item('Temps', cardioFormatDuration(Math.round(min)), 'sur cette période')}
+      <div class="home-streak">${item('Série en cours', currentStreakDays(state.cardio)+'<span style="font-size:12px;color:var(--muted);"> j</span>', 'jours consécutifs')}</div>
     </div>
     <div class="section-title" style="margin-top:6px;">Séances cardio récentes</div>
     <table class="tbl-cards tbl-sl tbl-sl-list"><thead><tr><th>Date</th><th>Type</th><th>Distance</th><th>Durée</th></tr></thead><tbody>
@@ -3301,7 +3305,7 @@ function renderHomeView(keepPeriodOpen){
   const recent = state.sessions.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
   const range = getActiveRange();
   const kpi = computeKPIs(range);
-  const newPr = countRecentPRs(range);
+  const minutes = sessionsInRange(range).reduce((t,s)=>t+(s.duration||0),0);
   const kg = '<span style="font-size:13px;color:var(--muted);"> kg</span>';
   const item = (label, value, sub)=>`<div class="stat-group"><div class="stat-group-label">${label}</div><div class="stat-group-item"><div class="value">${value}</div><div class="sub">${sub}</div></div></div>`;
   el.innerHTML = `
@@ -3324,23 +3328,23 @@ function renderHomeView(keepPeriodOpen){
     <div class="home-blocks">
     <div class="card home-block home-block-sessions">
     <div class="card-head"><div class="section-title" style="margin-bottom:0;">Séances</div>${state.sessions.length?'<button type="button" class="btn ghost" style="padding:4px 10px;font-size:11.5px;min-height:44px;" data-home-sessions-all>Voir tout</button>':''}</div>
-    <div class="stat-grid" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:0 0 14px;">
+    <div class="stat-grid home-stats" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:0 0 14px;">
       ${item('Séances', kpi.count, 'sur cette période')}
       ${item('Volume', Math.round(kpi.volume).toLocaleString('fr-FR')+kg, 'sur cette période')}
-      ${item('Série en cours', currentStreakDays()+'<span style="font-size:12px;color:var(--muted);"> j</span>', 'jours consécutifs')}
-      ${item('Nouveaux PR', newPr, 'exercice(s) avec un record')}
+      ${item('Temps', cardioFormatDuration(Math.round(minutes)), 'sur cette période')}
+      <div class="home-streak">${item('Série en cours', currentStreakDays(state.sessions)+'<span style="font-size:12px;color:var(--muted);"> j</span>', 'jours consécutifs')}</div>
     </div>
     <div class="section-title" style="margin-top:6px;">Séances récentes</div>
       ${recent.length===0 ? emptyState('CAL','Aucune séance pour l\'instant','Utilise « Nouvelle séance » pour saisir ta première séance (importer : menu Données).') : `
-      <table class="tbl-cards tbl-sl tbl-sl-list"><thead><tr><th>Date</th><th>Séance</th><th>Exercices</th><th>Durée</th><th>Volume</th></tr></thead>
+      <table class="tbl-cards tbl-sl tbl-sl-list"><thead><tr><th>Date</th><th>Séance</th><th>Exercices</th><th>Volume</th><th>Durée</th></tr></thead>
       <tbody>
       ${recent.map(s=>`
         <tr class="clickable" data-session="${s.id}" style="--rc:${sessionTypeInfo(s.name).color};">
           <td class="mono" data-label="Date">${fmtDateShort(s.date)}</td>
           ${typeTd('DUMBBELL', sessionTypeInfo(s.name).label, fmtDateShort(s.date), s.validated?'':'<span class="status-pill open">En cours</span>')}
           <td class="sl-m" data-label="Exercices" data-unit=" exercice${s.entries.length>1?'s':''}">${s.entries.length}</td>
-          <td class="mono sl-m${s.duration!=null?'':' sl-empty'}" data-label="Durée">${s.duration!=null?cardioFormatDuration(s.duration):'—'}</td>
           <td class="mono sl-m" data-label="Volume">${Math.round(sessionVolume(s)).toLocaleString('fr-FR')} kg</td>
+          <td class="mono sl-m${s.duration!=null?'':' sl-empty'}" data-label="Durée">${s.duration!=null?cardioFormatDuration(s.duration):'—'}</td>
         </tr>`).join('')}
       </tbody></table>`}
     </div>
