@@ -2,8 +2,8 @@
 <html lang="fr">
 <head>
 <!-- FONTE-PROGRESS
-version: 5.37
-terminé: v5.37 (accueil mobile : Série en cours pour les séances et le cardio) ; v5.36 (accueil : widgets Séances / Volume / Temps ; Durée en dernière colonne des séances récentes) ; v5.35 (boutons de mesure et de durée sur toute la largeur) ; v5.34 (filtre de durée non figé dans le suivi corporel, échelle de courbe élargie : amplitude minimale de 20) ; v5.33 (page Profils en mini fiches, édition par popup openProfileEdit) ; v5.32 (mini récap 2x2 dans le popup profils, saisie sexe/naissance/taille page Profils, historique en colonnes) ; v5.31 (fiche récap taille/naissance/sexe sur le profil et sauvegardée, menu profils en 3 groupes, saisie sur page distincte, widget Accueil retiré) ; v5.30 (suivi corporel : composition dépliée, sans note, couleurs et icônes, unités sur la courbe, filtre période comme l'Accueil) ; v5.29 (suivi corporel par profil : clé body, openBodyModal, menu profils, page Profils, Accueil #home-body, sauvegardes) ; v5.25 (cahier v5.24→v5.25 : liste avec type en pastille pleine (PC) ou bandeau (mobile), pastilles montre à 4 cases fixes, clic sur une séance validée = fiche d'infos (en cours = éditeur), fiche refaite (.fi-*), format de durée unique formatDuration, « + » en SVG) ; avant, toutes comprises dans la 5.24 (anciennement numérotées 5.25 à 5.27 par erreur) : 5.24 (cahier v5.23→v5.24, lots 1 à 6 : Séances > Liste ; ligne cardio mobile réduite à lieu · date · km · temps ; colonnes du tableau PC à largeur fixe (colgroup) donc identiques en Tout / Séances / Cardio ; filtres Mode + Activité fusionnés sur une ligne avec barre | et titre « Activité cardio » ; historique d'utilisation compact sur mobile ; cartes empilées mobiles moins hautes ; temps / kcal / FC moy. / FC max affichés en pastilles à icônes colorées (liste, résumés de séance et de séance cardio)) ; avant : 5.24 (Séances > Liste : filtres rangés par logique (Séance : Type ; Cardio : Mode, Activité) dans un panneau repliable avec bouton Filtres + compteur, Réinitialiser seulement quand utile ; lignes compactes sur téléphone (liste et accueil), bouton d'export des lignes retiré ; calendrier mobile en cases carrées et aérées ; éclairage des cases unifié : toute case avec séance est colorée (dégradé, ou parts égales si plusieurs couleurs) avec halo) ; avant : 5.24 (filtres cardio de la liste sans couleur sauf combinaison Type + Activité détectée ; séance sans exercice non enregistrée même avec un type choisi) ; avant : v5.24 (correctif mobile : le calendrier ne déborde plus à droite) ; avant : v5.23 (tags cardio = même pastille que les séances, avec petit point de la couleur de la combinaison ; éditeur cardio aux couleurs de la combinaison choisie : bordure, titre, boutons actifs, puce Cardio) ; avant : v5.22 (correctifs : Voir tout (en haut du widget, comme le cardio), tag cardio unique par combinaison + durée + sans tag « Validée » sur l'Accueil, tags cardio en couleur de combinaison, calendrier rectangulaire, bandeaux séance / séance cardio dans la fiche du jour, filtres de la liste à la ligne sur mobile, bascule des stats sur la ligne du titre (#stats-mode-bar en absolu, positionStatsModeBar), fondus des onglets par masque CSS) ; avant : v5.21 (cahier v5.20→v5.21, lots 1 à 7).
+version: 5.31
+terminé: v5.31 lot 1/4 (exercices « poids de corps » : champ isBodyweight, exclusif avec isCable, interrupteur, pastille PDC, onglet et filtre, sauvegardes). lot 2/4 (charge = poids de corps à la date de la séance + lest : chargeSet/setVolume/set1RM/entryVolume, bodyCache par profil). lot 3/4 (champ « lest », affichage PDC + lest, records, export texte, bouton « Ajouter mon poids »). lot 4/4 (formulaire d'exercice habillé comme la fiche séance, bouton Sauvegarder). Cahier v5.31 terminé fiche exercice. Le 5.31 fait suite à la 5.30 : les numéros 5.31 à 5.37 ci-après sont d'anciens numéros internes ; v5.37 (accueil mobile : Série en cours pour les séances et le cardio) ; v5.36 (accueil : widgets Séances / Volume / Temps ; Durée en dernière colonne des séances récentes) ; v5.35 (boutons de mesure et de durée sur toute la largeur) ; v5.34 (filtre de durée non figé dans le suivi corporel, échelle de courbe élargie : amplitude minimale de 20) ; v5.33 (page Profils en mini fiches, édition par popup openProfileEdit) ; v5.32 (mini récap 2x2 dans le popup profils, saisie sexe/naissance/taille page Profils, historique en colonnes) ; v5.31 (fiche récap taille/naissance/sexe sur le profil et sauvegardée, menu profils en 3 groupes, saisie sur page distincte, widget Accueil retiré) ; v5.30 (suivi corporel : composition dépliée, sans note, couleurs et icônes, unités sur la courbe, filtre période comme l'Accueil) ; v5.29 (suivi corporel par profil : clé body, openBodyModal, menu profils, page Profils, Accueil #home-body, sauvegardes) ; v5.25 (cahier v5.24→v5.25 : liste avec type en pastille pleine (PC) ou bandeau (mobile), pastilles montre à 4 cases fixes, clic sur une séance validée = fiche d'infos (en cours = éditeur), fiche refaite (.fi-*), format de durée unique formatDuration, « + » en SVG) ; avant, toutes comprises dans la 5.24 (anciennement numérotées 5.25 à 5.27 par erreur) : 5.24 (cahier v5.23→v5.24, lots 1 à 6 : Séances > Liste ; ligne cardio mobile réduite à lieu · date · km · temps ; colonnes du tableau PC à largeur fixe (colgroup) donc identiques en Tout / Séances / Cardio ; filtres Mode + Activité fusionnés sur une ligne avec barre | et titre « Activité cardio » ; historique d'utilisation compact sur mobile ; cartes empilées mobiles moins hautes ; temps / kcal / FC moy. / FC max affichés en pastilles à icônes colorées (liste, résumés de séance et de séance cardio)) ; avant : 5.24 (Séances > Liste : filtres rangés par logique (Séance : Type ; Cardio : Mode, Activité) dans un panneau repliable avec bouton Filtres + compteur, Réinitialiser seulement quand utile ; lignes compactes sur téléphone (liste et accueil), bouton d'export des lignes retiré ; calendrier mobile en cases carrées et aérées ; éclairage des cases unifié : toute case avec séance est colorée (dégradé, ou parts égales si plusieurs couleurs) avec halo) ; avant : 5.24 (filtres cardio de la liste sans couleur sauf combinaison Type + Activité détectée ; séance sans exercice non enregistrée même avec un type choisi) ; avant : v5.24 (correctif mobile : le calendrier ne déborde plus à droite) ; avant : v5.23 (tags cardio = même pastille que les séances, avec petit point de la couleur de la combinaison ; éditeur cardio aux couleurs de la combinaison choisie : bordure, titre, boutons actifs, puce Cardio) ; avant : v5.22 (correctifs : Voir tout (en haut du widget, comme le cardio), tag cardio unique par combinaison + durée + sans tag « Validée » sur l'Accueil, tags cardio en couleur de combinaison, calendrier rectangulaire, bandeaux séance / séance cardio dans la fiche du jour, filtres de la liste à la ligne sur mobile, bascule des stats sur la ligne du titre (#stats-mode-bar en absolu, positionStatsModeBar), fondus des onglets par masque CSS) ; avant : v5.21 (cahier v5.20→v5.21, lots 1 à 7).
 prochaine: rien en attente.
 notes (ne garder que ce qui sert aux futures modifications) :
 - Titres : titre = nom de l'onglet, sous-titre court (statsHeadTexts pour les stats, mis à jour par showStatsTab). Vocabulaire : « séance » = musculation, « séance cardio » = cardio ; jamais « muscu » à l'écran.
@@ -1414,7 +1414,9 @@ let coopParticipantSessions = {};
 /* ============================= STORAGE ============================= */
 async function loadData(){
   state.currentUserId = loadActiveUserId();
+  for(const u of loadUsers()) await readBody(u.id);
   state.exercises = await readStored('exercises');
+  if(state.exercises) normalizeExerciseTypes(state.exercises);
   state.sessions = await readStored('sessions');
   state.cardio = normalizeCardioList(await readStored('cardio'));
   const storedPulleys = await readStored('pulleyTypes');
@@ -1706,8 +1708,8 @@ function cleanBody(list){
     return o;
   }).sort((a,b)=>a.date.localeCompare(b.date));
 }
-async function readBody(userId){ return cleanBody(await readStored('body', userId||currentUserId())); }
-async function writeBody(list,userId){ await writeStored('body', cleanBody(list), userId||currentUserId()); }
+async function readBody(userId){ const id=userId||currentUserId(); return bodyCache[id] = cleanBody(await readStored('body', id)); }
+async function writeBody(list,userId){ const id=userId||currentUserId(); bodyCache[id]=cleanBody(list); await writeStored('body', bodyCache[id], id); }
 const bodyNum=v=>v.toLocaleString('fr-FR',{maximumFractionDigits:1});
 function bodyLast(list,k){
   const v=list.filter(m=>m[k]!=null), a=v[v.length-1], b=v[v.length-2];
@@ -1715,8 +1717,8 @@ function bodyLast(list,k){
   const d=b?Math.round((a[k]-b[k])*10)/10:null;
   return {value:a[k],date:a.date,delta:d==null?'':(d>0?'+':'')+bodyNum(d)};
 }
-function openBodyModal(userId){
-  bodyUi={uid:userId||currentUserId(),metric:'weightKg',edit:null,form:false};
+function openBodyModal(userId, back){
+  bodyUi={back:back||null,uid:userId||currentUserId(),metric:'weightKg',edit:null,form:false};
   state.bodyPeriod=state.bodyPeriod||0;
   renderBodyModal();
 }
@@ -1757,9 +1759,9 @@ async function renderBodyModal(){
   const root=document.getElementById('modal-content');
   root.style.setProperty('--accent', readableColor(user.color));
   const on=(q,fn)=>root.querySelectorAll(q).forEach(n=>n.onclick=()=>fn(n));
-  const done=()=>renderBodyModal();
+  const done=()=>{ renderBodyModal(); if(state.currentView==='home') renderHomeView(); if(state.currentView==='dashboard') renderDashboard(); };
   const go=(form,edit)=>{ bodyUi.form=form; bodyUi.edit=edit; renderBodyModal().then(()=>{root.scrollTop=0;}); };
-  on('#bd-close',()=>{ root.style.removeProperty('--accent'); closeModal(); });
+  on('#bd-close',()=>{ root.style.removeProperty('--accent'); const back=bodyUi.back; if(back){ bodyUi.back=null; back(); } else closeModal(); });
   on('#bd-add',()=>go(true,null));
   on('#bd-back',()=>go(false,null));
   on('[data-edit]',n=>go(true,n.dataset.edit));
@@ -1973,7 +1975,14 @@ function migratePulleyData(){
   }));
   if(sessionsChanged) saveSessions();
 }
-async function readStored(key, userId){
+/* Profil propriétaire de chaque séance lue : le poids de corps utilisé est le sien. */
+const sessionOwner = new WeakMap();
+async function readStored(name, userId){
+  const v = await readStoredRaw(name, userId);
+  if(name==='sessions' && Array.isArray(v)){ const id = userId || currentUserId(); v.forEach(s=>{ if(s && typeof s==='object') sessionOwner.set(s, id); }); }
+  return v;
+}
+async function readStoredRaw(key, userId){
   // 1) Nouvelle clé namespacée par utilisateur + compressée.
   try{
     const stored = localStorage.getItem(storageKey(key, userId));
@@ -2021,7 +2030,13 @@ async function writeStored(key, value, userId){
   catch(e){ showToast("Le navigateur a refusé la sauvegarde locale", 'bad'); }
   try{ if(window.storage) await window.storage.set(storageKey(key, userId), raw, false); }catch(e){}
 }
+/* Poulie et poids de corps s'excluent (la poulie l'emporte sur des données incohérentes). */
+function normalizeExerciseTypes(list){
+  (list||[]).forEach(e=>{ e.isBodyweight = !!e.isBodyweight && !e.isCable; });
+  return list;
+}
 async function saveExercises(){
+  normalizeExerciseTypes(state.exercises);
   try{ await writeStored('exercises', state.exercises); }
   catch(e){ showToast("Erreur de sauvegarde des exercices", 'bad'); }
 }
@@ -2234,6 +2249,7 @@ async function closeModal(){
 }
 document.getElementById('modal-bg').addEventListener('click', async (e)=>{
   if(e.target.id!=='modal-bg') return;
+  if(document.getElementById('bd-close') && bodyUi.back){ document.getElementById('bd-close').click(); return; }
   const fromEditor = !!document.querySelector('#modal-content.session-modal #session-date');
   await closeModal();
   if(fromEditor) refreshAfterEditor();
@@ -2429,8 +2445,49 @@ function switchView(id){
 }
 
 /* ============================= STATS HELPERS ============================= */
+/* ===== Charge réelle : lest saisi, plus le poids de corps pour les exercices flagués PDC. ===== */
+const bodyCache = {};
+/* Dernière pesée datée du jour de la séance ou d'avant ; sinon la première connue ; sinon null. */
+function bodyWeightAt(userId, date){
+  const list = bodyCache[userId];
+  if(!list || !list.length) return null;
+  let w = list[0].weightKg;
+  for(const m of list){ if(m.date<=date) w = m.weightKg; else break; }
+  return w;
+}
+/* `s` : la séance (ou {date} pour le profil actif). */
+function bodyPart(exId, s){
+  const ex = state.exercises.find(x=>x.id===exId);
+  if(!ex || !ex.isBodyweight) return 0;
+  return bodyWeightAt(sessionOwner.get(s) || currentUserId(), s.date);
+}
+function chargeSet(exId, st, s){ return (st.weight||0) + (bodyPart(exId, s)||0); }
+/* Pas de 1RM estimé pour un exercice PDC tant que le poids est inconnu. */
+function set1RM(exId, st, s){ return bodyPart(exId, s)===null ? 0 : epley1RM(chargeSet(exId, st, s), st.reps||0); }
+function entryVolume(e, s){ return (e.sets||[]).reduce((a,st)=>a+chargeSet(e.exerciseId, st, s)*(st.reps||0),0); }
+function isBW(exId){ const ex = state.exercises.find(x=>x.id===exId); return !!(ex && ex.isBodyweight); }
+/* Libellé d'une charge saisie : « 20 kg », ou « PDC » / « PDC + 20 kg » (compact : « PDC+20kg »). */
+function loadLabel(exId, w, compact){
+  w = round1(w||0);
+  if(!isBW(exId)) return compact ? `${w}kg` : `${w} kg`;
+  if(!(w>0)) return 'PDC';
+  return compact ? `PDC+${w}kg` : `PDC + ${w} kg`;
+}
+function bwMissing(exId, s, userId){ return isBW(exId) && bodyWeightAt(userId || sessionOwner.get(s) || currentUserId(), s.date)===null; }
+function bwNoteHtml(sid, userId, from){
+  const u = loadUsers().find(x=>x.id===userId);
+  const who = userId===currentUserId() ? 'Ajouter mon poids' : 'Ajouter le poids de '+escapeHtml(u?u.name:'ce profil');
+  return `<div style="font-size:12px;color:var(--muted);margin-top:8px;">Poids non renseigné : le volume ne compte que le lest. <button type="button" class="btn ghost" style="margin-top:4px;" onclick="addBodyWeightFrom('${sid}','${userId}','${from}')">${who}</button></div>`;
+}
+async function addBodyWeightFrom(sid, userId, from){
+  if(from==='edit'){
+    if(pendingSessionSave){ clearTimeout(sessionSaveTimer); const fn = pendingSessionSave; pendingSessionSave = null; await fn(); }
+    await persistSessionEditor(sid);
+  }
+  openBodyModal(userId, ()=>{ if(from==='edit') renderSessionEditor(sid); else openSessionModal(sid); });
+}
 function sessionVolume(session){
-  return session.entries.reduce((tot,e)=> tot + e.sets.reduce((a,s)=>a+(s.weight||0)*(s.reps||0),0), 0);
+  return session.entries.reduce((tot,e)=> tot + entryVolume(e, session), 0);
 }
 function getMuscleVolumeDistribution(range){
   const totals = {}; MUSCLE_GROUPS.forEach(m=>totals[m.id]=0);
@@ -2438,7 +2495,7 @@ function getMuscleVolumeDistribution(range){
     s.entries.forEach(e=>{
       const ex = state.exercises.find(x=>x.id===e.exerciseId);
       if(!ex || !ex.muscles.length) return;
-      const vol = e.sets.reduce((a,s2)=>a+(s2.weight||0)*(s2.reps||0),0);
+      const vol = entryVolume(e, s);
       const share = vol/ex.muscles.length;
       ex.muscles.forEach(m=> totals[m]=(totals[m]||0)+share);
     });
@@ -2457,9 +2514,9 @@ function getExerciseHistory(exId, variant, pulley, range){
       if(pulley && pulley!=='__all__' && (e.pulley||'normal')!==pulley) return;
       if(!map[s.date]) map[s.date] = {date:s.date, maxWeight:0, best1rm:0, volume:0};
       e.sets.forEach(st=>{
-        const w = st.weight||0, r = st.reps||0;
+        const w = chargeSet(exId, st, s), r = st.reps||0;
         map[s.date].maxWeight = Math.max(map[s.date].maxWeight, w);
-        map[s.date].best1rm = Math.max(map[s.date].best1rm, epley1RM(w,r));
+        map[s.date].best1rm = Math.max(map[s.date].best1rm, set1RM(exId, st, s));
         map[s.date].volume += w*r;
       });
     });
@@ -2482,9 +2539,9 @@ function getExerciseHistoryForSessions(sessions, exId, variant, pulley, range, t
       if(pulley && pulley!=='__all__' && (e.pulley||'normal')!==pulley) return;
       if(!map[s.date]) map[s.date] = {date:s.date, maxWeight:0, best1rm:0, volume:0};
       e.sets.forEach(st=>{
-        const w = st.weight||0, r = st.reps||0;
+        const w = chargeSet(exId, st, s), r = st.reps||0;
         map[s.date].maxWeight = Math.max(map[s.date].maxWeight, w);
-        map[s.date].best1rm = Math.max(map[s.date].best1rm, epley1RM(w,r));
+        map[s.date].best1rm = Math.max(map[s.date].best1rm, set1RM(exId, st, s));
         map[s.date].volume += w*r;
       });
     });
@@ -2504,9 +2561,9 @@ function computeExerciseFullHistory(exId, variant, pulley, sessions = state.sess
       if(e.exerciseId!==exId) return;
       if(!variantMatches(e.variant, variant)) return;
       if(pulley && pulley!=='__all__' && (e.pulley||'normal')!==pulley) return;
-      const volume = (e.sets||[]).reduce((a,st)=>a+(st.weight||0)*(st.reps||0),0);
-      const maxWeight = Math.max(0, ...(e.sets||[]).map(st=>st.weight||0));
-      rows.push({ date:s.date, sessionId:s.id, sessionName:s.name, variant:e.variant||'', pulley: ex.isCable ? (e.pulley||'normal') : '', sets:e.sets||[], volume, maxWeight });
+      const volume = entryVolume(e, s);
+      const maxWeight = Math.max(0, ...(e.sets||[]).map(st=>chargeSet(exId, st, s)));
+      rows.push({ exId, date:s.date, sessionId:s.id, sessionName:s.name, variant:e.variant||'', pulley: ex.isCable ? (e.pulley||'normal') : '', sets:e.sets||[], volume, maxWeight });
     });
   });
   return rows.sort((a,b)=> b.date.localeCompare(a.date));
@@ -2729,16 +2786,18 @@ function computeAllPRs(typeFilter){
       if(!map[key]) map[key] = {ex, variant, pulley, maxWeight:0, maxWeightReps:0, maxWeightDate:null, best1rm:0, best1rmWeight:0, best1rmReps:0, best1rmDate:null};
       const rec = map[key];
       e.sets.forEach(st=>{
-        const w = st.weight||0, r = st.reps||0;
-        if(w>0 && (w>rec.maxWeight || (w===rec.maxWeight && r>rec.maxWeightReps))){
-          rec.maxWeight=w; rec.maxWeightReps=r; rec.maxWeightDate=s.date;
+        const w = chargeSet(e.exerciseId, st, s), r = st.reps||0;
+        // PDC sans poids connu : le record se joue sur les répétitions seules.
+        const key_w = bodyPart(e.exerciseId, s)===null ? 0 : w;
+        if((key_w>0 || (ex.isBodyweight && r>0)) && (key_w>rec.maxWeight || (key_w===rec.maxWeight && r>rec.maxWeightReps))){
+          rec.maxWeightAdded=st.weight||0; rec.maxWeight=key_w; rec.maxWeightReps=r; rec.maxWeightDate=s.date;
         }
-        const rm = epley1RM(w,r);
+        const rm = set1RM(e.exerciseId, st, s);
         if(rm>rec.best1rm){ rec.best1rm=rm; rec.best1rmWeight=w; rec.best1rmReps=r; rec.best1rmDate=s.date; }
       });
     });
   });
-  return Object.values(map).filter(rec=>rec.maxWeight>0);
+  return Object.values(map).filter(rec=>rec.maxWeight>0 || (rec.ex.isBodyweight && rec.maxWeightReps>0));
 }
 function countRecentPRs(range){
   const prs = computeAllPRs(state.dashTypeFilter);
@@ -2758,7 +2817,7 @@ function sessionsForPRGroup(exId, variant, pulley, typeFilter){
       if((e.variant||'')!==variant) return;
       const p = ex && ex.isCable ? (e.pulley||'normal') : '';
       if(p!==pulley) return;
-      const best1rm = Math.max(0, ...(e.sets||[]).map(st=>epley1RM(st.weight||0, st.reps||0)));
+      const best1rm = Math.max(0, ...(e.sets||[]).map(st=>set1RM(exId, st, s)));
       rows.push({date:s.date, best1rm});
     });
   });
@@ -2772,6 +2831,7 @@ function computePlateaus(){
   const prs = computeAllPRs(state.dashTypeFilter);
   const results = [];
   prs.forEach(rec=>{
+    if(!(rec.best1rm>0)) return;
     const rows = sessionsForPRGroup(rec.ex.id, rec.variant, rec.pulley, state.dashTypeFilter);
     if(rows.length < PLATEAU_MIN_HISTORY) return;
     const sessionsSincePR = rows.filter(r=>r.date > rec.best1rmDate).length;
@@ -2821,18 +2881,19 @@ function computeExerciseBaseline(exId, variant, pulley, excludeSessionId, sessio
       if(ex.isCable && (e.pulley||'normal')!==normPulley) return;
       if(!lastPerf || s.date > lastPerf.date){ lastPerf = {date:s.date, sets:e.sets}; }
       e.sets.forEach(st=>{
-        const w = st.weight||0, r = st.reps||0;
-        if(w>0 && (!pr || w>pr.weight || (w===pr.weight && r>pr.reps))){ pr = {weight:w, reps:r, date:s.date}; }
+        const w = chargeSet(exId, st, s), r = st.reps||0;
+        const kw = bodyPart(exId, s)===null ? 0 : w;
+        if((kw>0 || (ex.isBodyweight && r>0)) && (!pr || kw>pr.weight || (kw===pr.weight && r>pr.reps))){ pr = {weight:kw, added:st.weight||0, reps:r, date:s.date}; }
       });
     });
   });
   return {lastPerf, pr};
 }
 /* Plain-text compact summary of a set of sets, e.g. "8×60kg · 6×65kg×2" (repeated identical sets collapsed). */
-function setsSummaryText(sets){
+function setsSummaryText(sets, exId){
   const groups = compactSets(sets);
   if(!groups.length) return '—';
-  return groups.map(g=>`${g.r}×${round1(g.w)}kg${g.count>1?`×${g.count}`:''}`).join(' · ');
+  return groups.map(g=>`${g.r}×${loadLabel(exId, g.w, true)}${g.count>1?`×${g.count}`:''}`).join(' · ');
 }
 /* Renders the "dernière séance" + "PR" pills shown inside a session-entry card. Kept to one compact row so it
    doesn't eat mobile screen space, but reads at a glance. sid is the session currently being edited (excluded
@@ -2859,12 +2920,12 @@ function coopGradientStyle(ids){
   const first = cols[0], last = cols[cols.length-1];
   return `--coop-grad:linear-gradient(135deg,${cols.length>1 ? cols.join(',') : first+','+first});--coop-rgb-a:${hexToRgb(last).join(',')};--coop-rgb-b:${hexToRgb(first).join(',')}`;
 }
-function coopHintBlock(label, colorStyle, lastPerf, pr){
+function coopHintBlock(label, colorStyle, lastPerf, pr, exId){
   const header = `<span class="coop-hint-name">${escapeHtml(label)}</span>`;
   if(!lastPerf && !pr) return `<div class="coop-hint-block" style="${colorStyle}">${header}<span class="entry-hint-empty" style="padding:0;">Aucun historique.</span></div>`;
   const parts = [header];
-  if(lastPerf) parts.push(`<div class="entry-hint-item"><span class="entry-hint-icon">${iconSvg('CAL')}</span><span class="entry-hint-tag">Dernière fois</span><span class="entry-hint-value">${setsSummaryText(lastPerf.sets)}</span><span class="entry-hint-date">${fmtDateShort(lastPerf.date)}</span></div>`);
-  if(pr) parts.push(`<div class="entry-hint-item pr coop-col" style="${colorStyle}"><span class="entry-hint-icon">${iconSvg('TROPHY')}</span><span class="entry-hint-tag">Record perso</span><span class="entry-hint-value">${pr.reps}×${round1(pr.weight)}kg</span><span class="entry-hint-date">${fmtDateShort(pr.date)}</span></div>`);
+  if(lastPerf) parts.push(`<div class="entry-hint-item"><span class="entry-hint-icon">${iconSvg('CAL')}</span><span class="entry-hint-tag">Dernière fois</span><span class="entry-hint-value">${setsSummaryText(lastPerf.sets, exId)}</span><span class="entry-hint-date">${fmtDateShort(lastPerf.date)}</span></div>`);
+  if(pr) parts.push(`<div class="entry-hint-item pr coop-col" style="${colorStyle}"><span class="entry-hint-icon">${iconSvg('TROPHY')}</span><span class="entry-hint-tag">Record perso</span><span class="entry-hint-value">${pr.reps}×${loadLabel(exId, pr.added, true)}</span><span class="entry-hint-date">${fmtDateShort(pr.date)}</span></div>`);
   return `<div class="coop-hint-block" style="${colorStyle}">${parts.join('')}</div>`;
 }
 /* Version coop du rappel : PR + dernière fois pour TOUS les participants. Le profil owner est lu
@@ -2878,7 +2939,7 @@ function coopEntryHintContent(exId, variant, pulley, sid, s){
     const base = pid===s.coopOwner
       ? computeExerciseBaseline(exId, variant, pulley, sid)
       : computeExerciseBaseline(exId, variant, pulley, null, (coopParticipantSessions[pid]||{}).list || []);
-    return coopHintBlock(name, coopColorStyle(pid), base.lastPerf, base.pr);
+    return coopHintBlock(name, coopColorStyle(pid), base.lastPerf, base.pr, exId);
   });
   return `<div class="coop-hint-wrap">${blocks.join('')}</div>`;
 }
@@ -2890,10 +2951,10 @@ function entryHintContent(exId, variant, pulley, sid){
   if(!lastPerf && !pr) return `<div class="entry-hint-empty"><span class="entry-hint-icon">${iconSvg('CAL')}</span>Aucun historique pour cette variante — ce sera une première.</div>`;
   const parts = [];
   if(lastPerf){
-    parts.push(`<div class="entry-hint-item"><span class="entry-hint-icon">${iconSvg('CAL')}</span><span class="entry-hint-tag">Dernière fois</span><span class="entry-hint-value">${setsSummaryText(lastPerf.sets)}</span><span class="entry-hint-date">${fmtDateShort(lastPerf.date)}</span></div>`);
+    parts.push(`<div class="entry-hint-item"><span class="entry-hint-icon">${iconSvg('CAL')}</span><span class="entry-hint-tag">Dernière fois</span><span class="entry-hint-value">${setsSummaryText(lastPerf.sets, exId)}</span><span class="entry-hint-date">${fmtDateShort(lastPerf.date)}</span></div>`);
   }
   if(pr){
-    parts.push(`<div class="entry-hint-item pr"><span class="entry-hint-icon">${iconSvg('TROPHY')}</span><span class="entry-hint-tag">Record perso</span><span class="entry-hint-value">${pr.reps}×${round1(pr.weight)}kg</span><span class="entry-hint-date">${fmtDateShort(pr.date)}</span></div>`);
+    parts.push(`<div class="entry-hint-item pr"><span class="entry-hint-icon">${iconSvg('TROPHY')}</span><span class="entry-hint-tag">Record perso</span><span class="entry-hint-value">${pr.reps}×${loadLabel(exId, pr.added, true)}</span><span class="entry-hint-date">${fmtDateShort(pr.date)}</span></div>`);
   }
   return parts.join('');
 }
@@ -3201,11 +3262,11 @@ function compactSets(sets){
   });
   return groups;
 }
-function setsPillsHtml(sets){
+function setsPillsHtml(sets, volume, exId){
   const groups = compactSets(sets);
   if(!groups.length) return '<span style="color:var(--muted-2);">—</span>';
-  const totalVolume = (sets||[]).reduce((a,st)=>a+(st.weight||0)*(st.reps||0),0);
-  const pills = groups.map(g=>`<span class="set-pill">${g.r}×${g.w}kg${g.count>1?` <b>×${g.count}</b>`:''}</span>`).join('');
+  const totalVolume = volume!=null ? volume : (sets||[]).reduce((a,st)=>a+(st.weight||0)*(st.reps||0),0);
+  const pills = groups.map(g=>`<span class="set-pill">${g.r}×${loadLabel(exId, g.w, true)}${g.count>1?` <b>×${g.count}</b>`:''}</span>`).join('');
   return `<div class="sets-pills">${pills}</div><div class="sets-meta">${sets.length} série(s) · ${Math.round(totalVolume).toLocaleString('fr-FR')} kg</div>`;
 }
 function focusExerciseProgression(exId, variant, pulley){
@@ -4379,16 +4440,16 @@ function computeRecordsMerged(){
    variant/poulie dropdown's onchange handler. */
 function recordsRowCellsHtml(rec){
   const last = rec.last, pr = rec.pr;
-  const lastMaxW = last ? Math.max(0, ...last.entry.sets.map(st=>st.weight||0)) : 0;
+  const lastMaxW = last ? Math.max(0, ...last.entry.sets.map(st=>chargeSet(last.entry.exerciseId, st, {date:last.date}))) : 0;
   let deltaHtml;
   if(last && pr && pr.maxWeight>0 && lastMaxW>=pr.maxWeight){ deltaHtml = `<span class="badge ok">Record</span>`; }
   else if(last && pr && pr.maxWeight>0){ deltaHtml = `<span class="mono" style="color:var(--muted);">−${round1(pr.maxWeight-lastMaxW)} kg</span>`; }
   else { deltaHtml = '<span style="color:var(--muted-2);">—</span>'; }
   return {
     lastDate: last ? fmtDateShort(last.date) : '—',
-    sets: last ? setsPillsHtml(last.entry.sets) : '<span style="color:var(--muted-2);">—</span>',
-    weight: pr ? `${round1(pr.maxWeight)} kg${pr.maxWeightReps ? ` × ${pr.maxWeightReps}` : ''}` : '—',
-    rm: pr ? `${round1(pr.best1rm)} kg` : '—',
+    sets: last ? setsPillsHtml(last.entry.sets, entryVolume(last.entry, {date:last.date}), last.entry.exerciseId) : '<span style="color:var(--muted-2);">—</span>',
+    weight: pr ? `${loadLabel(rec.ex.id, pr.ex && pr.ex.isBodyweight ? pr.maxWeightAdded : pr.maxWeight)}${pr.maxWeightReps ? ` × ${pr.maxWeightReps}` : ''}` : '—',
+    rm: pr && pr.best1rm>0 ? `${round1(pr.best1rm)} kg` : '—',
     prDate: pr && pr.best1rmDate ? fmtDateShort(pr.best1rmDate) : '—',
     delta: deltaHtml
   };
@@ -4766,13 +4827,13 @@ function sessionDetailHtml(s, inDay){
     const muscles = ex ? ex.muscles : [];
     muscles.forEach(m=> perMuscle[m] = (perMuscle[m]||0) + e.sets.length);
     const meta = [e.variant?escapeHtml(e.variant):'', ex&&ex.isCable?escapeHtml(PULLEYS[e.pulley||'normal']):''].filter(Boolean).join(' · ');
-    const vol = e.sets.reduce((a,st)=>a+(st.weight||0)*(st.reps||0),0);
+    const vol = entryVolume(e, s);
     return `<div class="fi-exo"><div class="fi-num mono">${i+1}</div><div class="fi-exo-main">
       <div class="fi-exo-name">${escapeHtml(e.exerciseName)}</div>
       ${meta?`<div class="fi-exo-meta">${meta}</div>`:''}
       ${muscles.length?`<div class="fi-muscles">${muscles.map(m=>fiMuscleHtml(m)).join('')}</div>`:''}
-      <table class="fi-sets mono"><thead><tr><th>Série</th><th>Reps</th><th>Charge</th></tr></thead><tbody>${e.sets.map((st,j)=>`<tr><td>#${j+1}</td><td>${st.reps}</td><td>${st.weight} kg</td></tr>`).join('')}</tbody></table>
-      <div class="fi-vol">Volume : <span class="mono">${fmtKg(vol)} kg</span></div>
+      <table class="fi-sets mono"><thead><tr><th>Série</th><th>Reps</th><th>Charge</th></tr></thead><tbody>${e.sets.map((st,j)=>`<tr><td>#${j+1}</td><td>${st.reps}</td><td>${loadLabel(e.exerciseId, st.weight)}</td></tr>`).join('')}</tbody></table>
+      <div class="fi-vol">Volume : <span class="mono">${fmtKg(vol)} kg</span></div>${bwMissing(e.exerciseId, s) ? bwNoteHtml(s.id, sessionOwner.get(s)||currentUserId(), 'fiche') : ''}
     </div></div>`;
   }).join('');
   const worked = Object.entries(perMuscle).sort((a,b)=>b[1]-a[1]);
@@ -5780,7 +5841,7 @@ function coopSetColHtml(sets, i, col, colLabel, colorStyle){
     <div class="set-row" id="set-row-${i}-${col}-${j}">
       <span class="set-index">#${j+1}</span>
       <div class="set-field"><input type="number" inputmode="numeric" min="0" step="1" data-coop-reps="${i}-${col}-${j}" value="${set.reps||''}" placeholder="Reps"><span class="set-field-label">reps</span></div>
-      <div class="set-field"><input type="number" inputmode="decimal" min="0" step="0.5" data-coop-weight="${i}-${col}-${j}" value="${set.weight||''}" placeholder="0"><span class="set-field-label">kg</span></div>
+      <div class="set-field"><input type="number" inputmode="decimal" min="0" step="0.5" data-coop-weight="${i}-${col}-${j}" value="${set.weight||''}" placeholder="${isBW((state.sessions.find(x=>x.id===editorSid)||{entries:[]}).entries[i]?.exerciseId)?'PDC':'0'}"><span class="set-field-label">${isBW((state.sessions.find(x=>x.id===editorSid)||{entries:[]}).entries[i]?.exerciseId)?'lest':'kg'}</span></div>
       <button class="btn ghost set-remove-btn" data-coop-remove-set="${i}-${col}-${j}" aria-label="Supprimer la série">×</button>
     </div>`).join('')}
     <div style="display:flex;align-items:center;gap:8px;margin-top:8px;"><button class="btn ghost add-set-btn" data-coop-add-set="${i}-${col}" style="flex:1;margin-top:0;">+ Série</button>${sets.length ? `<button type="button" class="btn ghost dup-set-btn" data-coop-repeat-set="${i}-${col}" aria-label="Dupliquer la dernière série" title="Dupliquer la dernière série">${iconSvg('M9 9h11v11H9z M5 15H4V4h11v1')}</button>` : ''}</div>
@@ -5863,7 +5924,7 @@ function sessionEntryEditorHtml(e, i, sid, s, readOnly){
   if(readOnly){
     const exR = state.exercises.find(x=>x.id===e.exerciseId);
     const pulleyLabelR = exR && exR.isCable ? ` · ${escapeHtml(PULLEYS[e.pulley||'normal'])}` : '';
-    const setsHtmlR = (e.sets||[]).map((set,j)=>`<div class="set-row" style="opacity:.85;"><span class="set-index">#${j+1}</span><div style="flex:1;font-size:13.5px;">${set.reps||0} reps × ${set.weight||0} kg</div></div>`).join('');
+    const setsHtmlR = (e.sets||[]).map((set,j)=>`<div class="set-row" style="opacity:.85;"><span class="set-index">#${j+1}</span><div style="flex:1;font-size:13.5px;">${set.reps||0} reps × ${loadLabel(e.exerciseId, set.weight)}</div></div>`).join('');
     return `<div class="card entry-card" id="entry-card-${i}" style="opacity:.9;">
     <div class="entry-head"><div style="font-weight:700;font-size:15px;">${escapeHtml(e.exerciseName||(exR?exR.name:'Exercice'))}${e.variant?' — '+escapeHtml(e.variant):''}${pulleyLabelR}</div></div>
     <div class="set-list">${setsHtmlR || '<div style="font-size:12.5px;color:var(--muted);">Aucune série renseignée.</div>'}</div>
@@ -5900,7 +5961,7 @@ function sessionEntryEditorHtml(e, i, sid, s, readOnly){
     coopHtml = `<div class="coop-assign"><span class="coop-assign-label">Fait par :</span>${allChip}${participantChips}</div>
     <div class="coop-cols">
       ${participants.map((pid,idx)=> assignedIds.includes(pid) ? coopSetColHtml(e.setsByUser[pid]||[{reps:0,weight:0}], i, pid, nameFor(pid,idx), coopColorStyle(pid)) : '').join('')}
-    </div>`;
+    </div>${assignedIds.filter(pid=>bwMissing(e.exerciseId, s, pid)).map(pid=>bwNoteHtml(sid, pid, 'edit')).join('')}`;
   }
   return `<div class="card entry-card" id="entry-card-${i}">
     <div class="entry-head">
@@ -5921,11 +5982,11 @@ function sessionEntryEditorHtml(e, i, sid, s, readOnly){
       <div class="set-row" id="set-row-${i}-${j}">
         <span class="set-index">#${j+1}</span>
         <div class="set-field"><input type="number" inputmode="numeric" min="0" step="1" data-set-reps="${i}-${j}" value="${set.reps||''}" placeholder="Reps"><span class="set-field-label">reps</span></div>
-        <div class="set-field"><input type="number" inputmode="decimal" min="0" step="0.5" data-set-weight="${i}-${j}" value="${set.weight||''}" placeholder="0"><span class="set-field-label">kg</span></div>
+        <div class="set-field"><input type="number" inputmode="decimal" min="0" step="0.5" data-set-weight="${i}-${j}" value="${set.weight||''}" placeholder="${isBW(e.exerciseId)?'PDC':'0'}"><span class="set-field-label">${isBW(e.exerciseId)?'lest':'kg'}</span></div>
         <button class="btn ghost set-remove-btn" data-remove-set="${i}-${j}" aria-label="Supprimer la série">×</button>
       </div>`).join('')}
     </div>
-    <div style="display:flex;align-items:center;gap:8px;margin-top:8px;"><button class="btn ghost add-set-btn" data-add-set="${i}" style="flex:1;margin-top:0;">+ Série</button>${e.sets.length ? `<button type="button" class="btn ghost dup-set-btn" data-repeat-set="${i}" aria-label="Dupliquer la dernière série" title="Dupliquer la dernière série">${iconSvg('M9 9h11v11H9z M5 15H4V4h11v1')}</button>` : ''}</div>`}
+    <div style="display:flex;align-items:center;gap:8px;margin-top:8px;"><button class="btn ghost add-set-btn" data-add-set="${i}" style="flex:1;margin-top:0;">+ Série</button>${e.sets.length ? `<button type="button" class="btn ghost dup-set-btn" data-repeat-set="${i}" aria-label="Dupliquer la dernière série" title="Dupliquer la dernière série">${iconSvg('M9 9h11v11H9z M5 15H4V4h11v1')}</button>` : ''}</div>${bwMissing(e.exerciseId, s, currentUserId()) ? bwNoteHtml(sid, currentUserId(), 'edit') : ''}`}
   </div>`;
 }
 async function persistSessionEditor(sid){
@@ -6005,7 +6066,7 @@ function buildSessionTxt(s){
   if(s.kcal!=null) watchLines.push(`Kcal : ${s.kcal}`);
   if(s.hrAvg!=null) watchLines.push(`FC moyenne : ${s.hrAvg} bpm`);
   if(s.hrMax!=null) watchLines.push(`FC max : ${s.hrMax} bpm`);
-  return `${s.name}\n${s.date}\n\n`+(watchLines.length?watchLines.join('\n')+'\n\n':'')+s.entries.map(e=>`${e.exerciseName}${e.variant?' — '+e.variant:''}${(state.exercises.find(x=>x.id===e.exerciseId)||{}).isCable?' ('+PULLEYS[e.pulley||'normal']+')':''}\n${e.sets.map(st=>`${st.reps} x ${st.weight} kg`).join('\n')}`).join('\n\n')+(s.notes?`\n\nNotes : ${s.notes}`:'');
+  return `${s.name}\n${s.date}\n\n`+(watchLines.length?watchLines.join('\n')+'\n\n':'')+s.entries.map(e=>`${e.exerciseName}${e.variant?' — '+e.variant:''}${(state.exercises.find(x=>x.id===e.exerciseId)||{}).isCable?' ('+PULLEYS[e.pulley||'normal']+')':''}\n${e.sets.map(st=>`${st.reps} x ${loadLabel(e.exerciseId, st.weight)}`).join('\n')}`).join('\n\n')+(s.notes?`\n\nNotes : ${s.notes}`:'');
 }
 function downloadSession(sid, format){
   const s=state.sessions.find(x=>x.id===sid); if(!s) return;
@@ -6088,7 +6149,7 @@ function exerciseHistoryTableHtml(rows, readOnly){
       <td class="mono" data-label="Date">${fmtDateShort(r.date)}</td>
       <td data-label="Séance">${sessionBadge(r.sessionName)}</td>
       <td data-label="Variante">${variantLabelHtml(r.variant, r.pulley)}</td>
-      <td data-label="Séries">${setsPillsHtml(r.sets)}</td>
+      <td data-label="Séries">${setsPillsHtml(r.sets, r.volume, r.exId)}</td>
       <td class="mono" data-label="Volume">${Math.round(r.volume).toLocaleString('fr-FR')} kg</td>
     </tr>`).join('')}
   </tbody></table>`;
@@ -6129,7 +6190,7 @@ function renderExerciseHistoryModalTable(){
       <td class="mono" data-label="Date">${fmtDateShort(r.date)}</td>
       <td data-label="Séance">${sessionBadge(r.sessionName)}</td>
       <td data-label="Variante">${variantLabelHtml(r.variant, r.pulley)}</td>
-      <td data-label="Séries">${setsPillsHtml(r.sets)}</td>
+      <td data-label="Séries">${setsPillsHtml(r.sets, r.volume, r.exId)}</td>
       <td class="mono" data-label="Volume">${Math.round(r.volume).toLocaleString('fr-FR')} kg</td>
     </tr>`).join('')}
   </tbody></table>`;
@@ -6175,7 +6236,7 @@ function exBuildIndex(){
 }
 /* Contexte des filtres actifs : un critère n'est repris pour l'historique que s'il est sans ambiguïté (une seule valeur choisie). */
 function exCtxVariant(){ const v=exF.variants.filter(x=>x!=='__none__'); return v.length===1 ? v[0] : undefined; }
-function exCtxPulley(){ const p=exF.pulleys.filter(x=>x!=='__none__'&&x!=='__cable__'); return p.length===1 ? p[0] : undefined; }
+function exCtxPulley(){ const p=exF.pulleys.filter(x=>x!=='__none__'&&x!=='__cable__'&&x!=='__bw__'); return p.length===1 ? p[0] : undefined; }
 function exActiveCount(){
   return (exSearchQuery.trim()?1:0)+exF.muscles.length+exF.pulleys.length+(exF.variants.length?1:0)+(exF.status!=='__all__'?1:0)+(exF.scope!=='active'?1:0)+(exFilterUnclassified?1:0);
 }
@@ -6193,10 +6254,10 @@ function exFilteredList(idx){
       if(!(exF.muscleAnd ? exF.muscles.every(has) : exF.muscles.some(has))) return false;
     }
     const P = exF.pulleys, vSel = exF.variants;
-    const types = P.filter(p=>p!=='__cable__' && p!=='__none__');
+    const types = P.filter(p=>p!=='__cable__' && p!=='__none__' && p!=='__bw__');
     const comboDone = types.length>0 && vSel.length>0 && exF.variantSrc==='used' && types.length===P.length;
     if(P.length){
-      const ok = P.some(p=> p==='__none__' ? !e.isCable : p==='__cable__' ? e.isCable : (e.isCable && (comboDone ? vSel.some(v=>u.vp[v+'\u0001'+p]) : u.pul[p]>0)));
+      const ok = P.some(p=> p==='__bw__' ? !!e.isBodyweight : p==='__none__' ? !e.isCable : p==='__cable__' ? e.isCable : (e.isCable && (comboDone ? vSel.some(v=>u.vp[v+'\u0001'+p]) : u.pul[p]>0)));
       if(!ok) return false;
     }
     if(vSel.length && !comboDone){
@@ -6223,7 +6284,7 @@ function exFilterPanelHtml(){
   const variants = allDistinctVariants();
   const musc = `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;">${MUSCLE_GROUPS.map(m=>exChip('muscles',m.id,m.label,exF.muscles.includes(m.id),m.color)).join('')}${exChip('muscles','__none__','Non classé',exF.muscles.includes('__none__'))}</div>
     <a href="#" data-exsel-toggle="muscleAnd" style="color:var(--muted);font-size:12px;">Mode : ${exF.muscleAnd?'ET (tous les groupes)':'OU (au moins un groupe)'} — cliquer pour changer</a>`;
-  const pul = `<div style="display:flex;flex-wrap:wrap;gap:6px;">${exChip('pulleys','__none__','Sans poulie',exF.pulleys.includes('__none__'))}${exChip('pulleys','__cable__','À la poulie (toutes)',exF.pulleys.includes('__cable__'))}${Object.entries(PULLEYS).map(([id,l])=>exChip('pulleys',id,'Poulie : '+l,exF.pulleys.includes(id))).join('')}</div>
+  const pul = `<div style="display:flex;flex-wrap:wrap;gap:6px;">${exChip('pulleys','__bw__','Poids de corps',exF.pulleys.includes('__bw__'))}${exChip('pulleys','__none__','Sans poulie',exF.pulleys.includes('__none__'))}${exChip('pulleys','__cable__','À la poulie (toutes)',exF.pulleys.includes('__cable__'))}${Object.entries(PULLEYS).map(([id,l])=>exChip('pulleys',id,'Poulie : '+l,exF.pulleys.includes(id))).join('')}</div>
     <div style="font-size:11.5px;color:var(--muted-2);margin-top:6px;">Un type précis = exercices ayant au moins une entrée de séance avec ce type.</div>`;
   const vari = `<div style="display:flex;flex-wrap:wrap;gap:6px;max-height:130px;overflow:auto;margin-bottom:8px;">${exChip('variants','__none__','Sans variante',exF.variants.includes('__none__'))}${variants.map(v=>exChip('variants',v,'Variante : '+v,exF.variants.includes(v))).join('')}</div>
     ${sel('variantSrc',[['used','Réellement utilisée en séance'],['declared','Déclarée dans l\'exercice']],exF.variantSrc)}
@@ -6242,7 +6303,7 @@ function exActiveChipsHtml(){
   const out=[]; const add=(g,v,l)=>out.push(`<span class="chip outline" style="cursor:pointer;" data-exrm="${g}" data-val="${escapeHtml(v)}">${escapeHtml(l)} ✕</span>`);
   if(exFilterUnclassified) out.push('<span class="chip outline" style="cursor:pointer;" data-exun="1">À classer ✕</span>');
   exF.muscles.forEach(m=>add('muscles',m,m==='__none__'?'Non classé':muscleInfo(m).label));
-  exF.pulleys.forEach(p=>add('pulleys',p,p==='__none__'?'Sans poulie':p==='__cable__'?'À la poulie (toutes)':'Poulie : '+(PULLEYS[p]||p)));
+  exF.pulleys.forEach(p=>add('pulleys',p,p==='__bw__'?'Poids de corps':p==='__none__'?'Sans poulie':p==='__cable__'?'À la poulie (toutes)':'Poulie : '+(PULLEYS[p]||p)));
   exF.variants.forEach(v=>add('variants',v,v==='__none__'?'Sans variante':'Variante : '+v));
   return out.join(' ');
 }
@@ -6253,8 +6314,8 @@ function renderExercisesView(){
   const el = document.getElementById('view-exercises');
   const n = exActiveCount();
   // Onglets rapides : Tous · À la poulie. « Non classés » et « Doublons potentiels » restent dans Filtres › Statut.
-  const exTabCounts = { all: state.exercises.length, cable: state.exercises.filter(e=>e.isCable).length };
-  const exTabActive = (exF.pulleys.length===1 && exF.pulleys[0]==='__cable__') ? 'cable' : 'all';
+  const exTabCounts = { all: state.exercises.length, cable: state.exercises.filter(e=>e.isCable).length, bw: state.exercises.filter(e=>e.isBodyweight).length };
+  const exTabActive = (exF.pulleys.length===1 && exF.pulleys[0]==='__cable__') ? 'cable' : (exF.pulleys.length===1 && exF.pulleys[0]==='__bw__') ? 'bw' : 'all';
   el.innerHTML = `
     <div class="page-head">
       <div>
@@ -6266,7 +6327,7 @@ function renderExercisesView(){
       </div>
     </div>
     <div class="section-tabs ex-tabs" id="ex-tabs" role="tablist">
-      ${[['all','Tous'],['cable','À la poulie']].map(([k,l])=>`<button type="button" class="section-tab${exTabActive===k?' active':''}" role="tab" aria-selected="${exTabActive===k}" data-extab="${k}">${l} (${exTabCounts[k]})</button>`).join('')}
+      ${[['all','Tous'],['cable','À la poulie'],['bw','Poids de corps']].map(([k,l])=>`<button type="button" class="section-tab${exTabActive===k?' active':''}" role="tab" aria-selected="${exTabActive===k}" data-extab="${k}">${l} (${exTabCounts[k]})</button>`).join('')}
     </div>
     <div class="card">
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
@@ -6302,7 +6363,7 @@ function renderExercisesView(){
     const f = b.dataset.extab;
     exFilterUnclassified = false;
     exF.status = '__all__';
-    exF.pulleys = f==='cable' ? ['__cable__'] : [];
+    exF.pulleys = f==='cable' ? ['__cable__'] : f==='bw' ? ['__bw__'] : [];
     renderExercisesView();
   }));
   const warnBtn = document.getElementById('ex-unclassified-warn');
@@ -6349,7 +6410,7 @@ function renderExercisesTable(list, idx, isDup){
     const vHi=v=> exF.variants.includes(v);
     const pills = e.isCable ? (Object.keys(u.pul).length ? Object.entries(u.pul).map(([p,c])=>`<span class="chip outline" data-ex-pill="${e.id}" data-pulley="${p}" title="Voir l'historique sur cette poulie" style="cursor:pointer;${exF.pulleys.includes(p)?'border-color:var(--accent);color:var(--text,#fff);':''}">${escapeHtml(PULLEYS[p]||p)} · ${c}</span>`).join(' ') : '<span style="color:var(--muted-2);">Aucune</span>') : '<span style="color:var(--muted-2);">—</span>';
     return `<tr class="clickable" data-ex="${e.id}">
-      <td data-label="Exercice"><strong>${escapeHtml(e.name)}</strong>${isDup(e)?` <span class="badge warn" title="Un autre exercice porte un nom quasi identique">Doublon ?</span>`:''}</td>
+      <td data-label="Exercice"><strong>${escapeHtml(e.name)}</strong>${e.isBodyweight?' <span class="chip outline" title="Exercice au poids de corps">PDC</span>':''}${isDup(e)?` <span class="badge warn" title="Un autre exercice porte un nom quasi identique">Doublon ?</span>`:''}</td>
       <td data-label="Groupes musculaires">${e.muscles.length? e.muscles.map(m=>`<span class="chip" style="background:${muscleInfo(m).color}">${muscleInfo(m).label}</span>`).join(' ') : '<span style="color:var(--muted-2);">—</span>'}</td>
       <td data-label="Variantes">${sv.length? sv.map(v=>`<span class="chip outline" ${u.vari[v]>0?`data-ex-var="${e.id}" data-variant="${escapeHtml(v)}" title="Voir l'historique avec cette variante"`:''} style="${u.vari[v]>0?'cursor:pointer;':''}${vHi(v)?'border-color:var(--accent);color:var(--text,#fff);':''}">${escapeHtml(v)}${e.defaultVariant===v?' ★':''}</span>`).join(' ') : '<span style="color:var(--muted-2);">Aucune</span>'}</td>
       <td data-label="Poulies utilisées">${pills}</td>
@@ -6360,23 +6421,21 @@ function renderExercisesTable(list, idx, isDup){
   </tbody></table>`;
 }
 function openExerciseModal(exId){
-  const ex = exId ? state.exercises.find(e=>e.id===exId) : {id:null, name:'', muscles:[], variants:[], classified:false, isCable:false};
+  const ex = exId ? state.exercises.find(e=>e.id===exId) : {id:null, name:'', muscles:[], variants:[], classified:false, isCable:false, isBodyweight:false};
   const isNew = !exId;
   const usage = isNew ? [] : exerciseUsage(exId);
   const usedInSessions = usage.length > 0;
 
   openModal(`
-    <div class="modal-head">
-      <h3 style="font-size:24px;">${isNew? 'Nouvel exercice' : escapeHtml(ex.name)}</h3>
-      <span class="modal-close" onclick="closeModal()">&times;</span>
-    </div>
-    <div style="margin-bottom:14px;">
-      <label class="field-label">1. Nom</label>
+    <section class="fi">
+    ${fiHeadHtml(ex.muscles.length?muscleInfo(ex.muscles[0]).color:'#9aa0a6', 'DUMBBELL', isNew?'Nouvel exercice':ex.name, ex.isCable?'Poulie':ex.isBodyweight?'Poids de corps':'Standard', true)}
+    <div class="fi-block" style="border-top:0;margin-top:0;">
+      <label class="fi-label" style="display:block;">Nom</label>
       <input type="text" id="ex-name" value="${escapeHtml(ex.name)}" style="width:100%;" placeholder="Ex : Tractions">
       ${!isNew ? `<div style="font-size:11.5px;color:var(--muted-2);margin-top:5px;">Renommer ici met aussi à jour les ${usage.length} séance(s) qui utilisent cet exercice.</div>` : ''}
     </div>
-    <div style="margin-bottom:14px;">
-      <label class="field-label">2. Muscles travaillés</label>
+    <div class="fi-block">
+      <label class="fi-label" style="display:block;">Muscles travaillés</label>
       <div id="ex-muscles" style="display:flex;flex-wrap:wrap;gap:7px;">
         ${MUSCLE_GROUPS.map(m=>`
           <span class="chip-toggle ${ex.muscles.includes(m.id)?'active':''}" data-muscle="${m.id}"
@@ -6387,10 +6446,13 @@ function openExerciseModal(exId){
         `).join('')}
       </div>
     </div>
-    <label class="field-label">3. À la poulie ?</label>
+    <div class="fi-block">
+    <div class="fi-label">Type d'exercice</div>
     <label class="switch-row"><input type="checkbox" id="ex-is-cable" ${ex.isCable?'checked':''}><span class="switch"></span><span class="switch-label">Exercice à la poulie</span><span class="switch-hint">— permet de séparer les trois machines</span></label>
-    <div id="ex-pulley-types-wrap" style="margin-bottom:18px;${ex.isCable?'':'display:none;'}">
-      <label class="field-label">Types de poulie disponibles</label>
+    <label class="switch-row"><input type="checkbox" id="ex-is-bodyweight" ${ex.isBodyweight?'checked':''}><span class="switch"></span><span class="switch-label">Exercice au poids de corps</span><span class="switch-hint">— le poids saisi est le lest</span></label>
+    </div>
+    <div class="fi-block" id="ex-pulley-types-wrap" style="${ex.isCable?'':'display:none;'}">
+      <label class="fi-label" style="display:block;">Types de poulie disponibles</label>
       <div style="font-size:11.5px;color:var(--muted-2);margin:-4px 0 8px;">Partagé par tous les exercices et tous les profils.</div>
       <div id="ex-pulley-types-list" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
         ${Object.entries(PULLEYS).map(([id,label])=>`<span class="chip outline" data-pulley-id="${id}"><span class="label">${escapeHtml(label)}</span>${DEFAULT_PULLEYS[id]?'':' <span class="x" title="Retirer" onclick="removePulleyTypeChip(this)">✕</span>'}</span>`).join('')}
@@ -6400,8 +6462,8 @@ function openExerciseModal(exId){
         <button class="btn ghost" type="button" id="ex-add-pulley-btn">Ajouter</button>
       </div>
     </div>
-    <div style="margin-bottom:18px;">
-      <label class="field-label">4. Variantes de prise / d'exécution</label>
+    <div class="fi-block">
+      <label class="fi-label" style="display:block;">Variantes de prise / d'exécution</label>
       <div style="font-size:11.5px;color:var(--muted-2);margin:-4px 0 8px;">Clique ✎ pour renommer une variante (mis à jour partout où elle est utilisée), ✕ pour la retirer.</div>
       <div id="ex-variants-list" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
         ${ex.variants.map(v=>`<span class="chip outline" data-variant="${escapeHtml(v)}" data-original="${escapeHtml(v)}"><span class="label">${escapeHtml(v)}</span> <span class="edit" title="Renommer" onclick="renameVariantChip(this)">✎</span><span class="x" title="Retirer" onclick="removeVariantChip(this)">✕</span></span>`).join('')}
@@ -6411,8 +6473,8 @@ function openExerciseModal(exId){
         <button class="btn ghost" id="ex-add-variant-btn">Ajouter</button>
       </div>
     </div>
-    <div style="margin-bottom:18px;">
-      <label class="field-label">Variante par défaut</label>
+    <div class="fi-block">
+      <label class="fi-label" style="display:block;">Variante par défaut</label>
       <select id="ex-default-variant" style="width:100%;">
         <option value="">Aucune — la variante reste vide</option>
         ${ex.variants.map(v=>`<option value="${escapeHtml(v)}" ${ex.defaultVariant===v?'selected':''}>${escapeHtml(v)}</option>`).join('')}
@@ -6420,13 +6482,13 @@ function openExerciseModal(exId){
       <div style="font-size:11.5px;color:var(--muted-2);margin-top:5px;">Utilisée automatiquement pour cet exercice si aucune variante n'est indiquée.</div>
     </div>
     ${!isNew && ex.variants.length>0 ? `
-    <div style="margin-bottom:18px;">
+    <div class="fi-block">
       <button type="button" class="btn ghost" id="ex-assign-missing-variants-btn" style="width:100%;justify-content:center;">Assigner une variante aux séances qui n'en ont pas</button>
       <div style="font-size:11.5px;color:var(--muted-2);margin-top:5px;">À utiliser si des séances existantes (import, backup…) utilisent cet exercice sans variante précisée.</div>
     </div>` : ''}
     ${!isNew ? `
-    <div style="margin-bottom:18px;">
-      <label class="field-label">Utilisé dans ${usage.length} séance(s)</label>
+    <div class="fi-block">
+      <label class="fi-label" style="display:block;">Utilisé dans ${usage.length} séance(s)</label>
       <div style="max-height:190px;overflow:auto;border:1px solid var(--border);border-radius:8px;">
         ${usage.length ? usage.map(u=>`
           <div class="usage-row" data-goto-session="${u.sessionId}" data-goto-entry="${u.entryIndex}">
@@ -6439,9 +6501,9 @@ function openExerciseModal(exId){
           </div>`).join('') : `<div style="padding:12px;color:var(--muted-2);font-size:12.5px;">Pas encore utilisé dans une séance.</div>`}
       </div>
     </div>
-    <details class="details-block" id="ex-advanced"><summary>5. Avancé</summary><div class="details-body">
+    <div class="fi-block"><details class="details-block" id="ex-advanced"><summary>Avancé</summary><div class="details-body">
     <div style="margin-bottom:18px;padding-top:12px;">
-      <label class="field-label">Fusionner avec un autre exercice</label>
+      <label class="fi-label" style="display:block;">Fusionner avec un autre exercice</label>
       <div style="font-size:11.5px;color:var(--muted-2);margin-bottom:8px;">Pour corriger un doublon : les ${usage.length} séance(s) ci-dessus seront réattribuées à l'exercice choisi, puis <strong>${escapeHtml(ex.name)}</strong> sera supprimé.</div>
       <div class="form-row-flex">
         <select id="ex-merge-target" style="flex:1;">
@@ -6455,13 +6517,14 @@ function openExerciseModal(exId){
       <button class="btn danger" id="ex-delete-btn" ${usedInSessions?'disabled title="Utilisé dans des séances — fusionne-le plutôt"':''}>Supprimer l'exercice</button>
       ${usedInSessions ? `<div style="font-size:11.5px;color:var(--muted-2);margin-top:6px;">Utilisé dans des séances : fusionne-le avec un autre exercice pour le retirer.</div>` : ''}
     </div>
-    </div></details>
+    </div></details></div>
     ` : ''}
-    <div class="modal-actions-sticky">
-      <button class="btn ghost" id="ex-cancel-btn">Annuler</button>
-      <button class="btn primary" id="ex-save-btn">Enregistrer</button>
+    <div class="fi-actions">
+      <button class="btn ghost" id="ex-cancel-btn" style="min-height:44px;">Annuler</button>
+      <button class="btn primary fi-edit" id="ex-save-btn">Sauvegarder</button>
     </div>
-  `);
+    </section>
+  `, false, 'fiche-modal');
 
   document.querySelectorAll('#ex-muscles .chip-toggle').forEach(chip=>{
     chip.addEventListener('click', ()=>{
@@ -6475,6 +6538,12 @@ function openExerciseModal(exId){
   document.getElementById('ex-cancel-btn').addEventListener('click', ()=> closeModal());
   document.getElementById('ex-is-cable').addEventListener('change', (ev)=>{
     document.getElementById('ex-pulley-types-wrap').style.display = ev.target.checked ? '' : 'none';
+    if(ev.target.checked) document.getElementById('ex-is-bodyweight').checked = false;
+  });
+  document.getElementById('ex-is-bodyweight').addEventListener('change', (ev)=>{
+    if(!ev.target.checked) return;
+    document.getElementById('ex-is-cable').checked = false;
+    document.getElementById('ex-pulley-types-wrap').style.display = 'none';
   });
   document.getElementById('ex-add-pulley-btn').addEventListener('click', ()=>{
     const input = document.getElementById('ex-new-pulley');
@@ -6605,6 +6674,7 @@ async function saveExerciseFromModal(existingId){
   const variantRenames = variantChips.filter(c=>c.dataset.original && c.dataset.original!==c.dataset.variant).map(c=>({from:c.dataset.original, to:c.dataset.variant}));
   const defaultVariant = document.getElementById('ex-default-variant').value;
   const isCable = document.getElementById('ex-is-cable').checked;
+  const isBodyweight = !isCable && document.getElementById('ex-is-bodyweight').checked;
 
   let sessionsChanged = false;
   let hadVariantsBefore = false;
@@ -6612,7 +6682,7 @@ async function saveExerciseFromModal(existingId){
     const ex = state.exercises.find(e=>e.id===existingId);
     const oldName = ex.name;
     hadVariantsBefore = ex.variants.length>0;
-    ex.name = name; ex.muscles = muscles; ex.variants = variants; ex.defaultVariant = variants.includes(defaultVariant)?defaultVariant:''; ex.isCable=isCable; ex.classified = muscles.length>0;
+    ex.name = name; ex.muscles = muscles; ex.variants = variants; ex.defaultVariant = variants.includes(defaultVariant)?defaultVariant:''; ex.isCable=isCable; ex.isBodyweight=isBodyweight; ex.classified = muscles.length>0;
     if(oldName !== name || variantRenames.length){
       state.sessions.forEach(s=>{
         s.entries.forEach(e=>{
@@ -6627,7 +6697,7 @@ async function saveExerciseFromModal(existingId){
   } else {
     let id = slugify(name);
     if(state.exercises.find(e=>e.id===id)) id = id+'-'+uid().slice(0,4);
-    state.exercises.push({id, name, muscles, variants, defaultVariant: variants.includes(defaultVariant)?defaultVariant:'', isCable, classified: muscles.length>0});
+    state.exercises.push({id, name, muscles, variants, defaultVariant: variants.includes(defaultVariant)?defaultVariant:'', isCable, isBodyweight, classified: muscles.length>0});
   }
   await saveExercises();
   if(sessionsChanged) await saveSessions();
@@ -6870,6 +6940,7 @@ function buildExerciseListForPrompt(){
   return state.exercises.map(e=>{
     let line = `- ${e.name}`;
     if(e.isCable) line += ' [exercice à la poulie]';
+    if(e.isBodyweight) line += ' [poids de corps : le poids d\'une série est le lest seul, sans le poids du corps]';
     if(e.variants && e.variants.length) line += ` — variantes existantes : ${e.variants.join(', ')}`;
     if(e.defaultVariant) line += ` (variante par défaut : ${e.defaultVariant})`;
     return line;
@@ -7408,6 +7479,8 @@ function handleRestoreExercisesFile(e){
         isCable: !!inc.isCable
       };
       const existing = state.exercises.find(e=>e.id===id);
+      // Ancien export sans le champ : on garde le type déjà défini ici.
+      clean.isBodyweight = inc.isBodyweight===undefined ? !!(existing && existing.isBodyweight) : !!inc.isBodyweight;
       if(existing){ Object.assign(existing, clean); updated++; }
       else { state.exercises.push(clean); added++; }
     });
